@@ -18,6 +18,10 @@ GitHub runs it every morning (`.github/workflows/daily.yml`) and puts the new ve
 **To add a calendar,** add an entry under `feeds` in `data/sources.json`. Use `tribe` for WordPress
 sites with The Events Calendar, and `ics` for Google Calendar and other iCal links.
 **To add one listing,** copy an entry in `data/listings.json` and give it a new `id`.
+`url` is the page the daily check reads. If people sign up somewhere else, put that page in `signup`.
+For colleges, `signup` is the "how to enroll" page and `apply` is true.
+Laney, Alameda and Merritt classes have a `course`: the daily run looks up open seats and hides full
+classes until a spot opens. Update the term under `seats` in `data/sources.json` each semester.
 
 ## Forms
 

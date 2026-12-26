@@ -22,10 +22,10 @@ const ahead = e => e.sessions.filter(s => (s.start.length < 16 ? s.start : s.sta
 const pick = e => e.type === 'volunteer' || e.choose;
 const full = e => pick(e) && e.sessions.some(s => 'availability' in s) ? ahead(e).every(s => /^full/i.test(s.availability ?? '')) : /^full/i.test(e.availability ?? '');
 const slot = (e, start) => e.sessions.find(s => s.start === start) ?? {};
-const urlOf = (e, start) => slot(e, start).url || e.url;
+const urlOf = (e, start) => slot(e, start).url || e.signup || e.url;
 const EST = 'First class worked out from the term start. Confirm it with the college.';
 const open = e => !e.sessions.length || (pick(e) ? ahead(e).length : ahead(e).length === e.sessions.length);
-const LIVE = EVENTS.filter(e => !e.hidden && open(e)).sort((a, b) => (ahead(a)[0]?.start ?? '9').localeCompare(ahead(b)[0]?.start ?? '9'));
+const LIVE = EVENTS.filter(e => !e.hidden && !e.closed && open(e)).sort((a, b) => (ahead(a)[0]?.start ?? '9').localeCompare(ahead(b)[0]?.start ?? '9'));
 
 /* ---- state, remembered on this device ---- */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('toolbelt.' + k)) ?? d; } catch { return d; } };
@@ -45,8 +45,8 @@ const art = (e, big) => { const p = photo(e); return `<span class="art">${p ? `<
 const credit = p => `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by || 'Wikimedia Commons')}</a>, ${esc(p.lic)}`;
 $('credits').innerHTML = Object.values(PHOTOS).map(p => `<li>${esc(p.alt)}: ${credit(p)}</li>`).join('');
 /* college links that open a course search rather than one course */
-const SEARCH = /searchclass|Courses\/Search|classes\.santarosa|class-schedule\/$|ScheduleSearch|Schedule\.pdf|foothill\.edu\/schedule/;
-const code = e => SEARCH.test(e.url) && e.title.match(/\(([A-Z][^)]*\d[^)]*|[A-Z ]+)\)$/)?.[1];
+const SEARCH = /searchclass|Courses\/Search|classes\.santarosa|class-schedule\/$|ScheduleSearch|foothill\.edu\/schedule/;
+const code = e => e.title.match(/\(([A-Z][^)]*\d[^)]*|[A-Z ]+)\)$/)?.[1];
 
 /* ---- shared bits ---- */
 const names = e => e.skills.map(s => SKILLS[s]).filter(Boolean).join(', ');
@@ -145,6 +145,8 @@ function draw() {
 
 /* ---- details and sign-up ---- */
 let current = null, chosen = null;
+const isFull = (e, start) => full(e) || /^full/i.test(slot(e, start).availability ?? '');
+const cta = (e, start) => `${e.apply ? 'How to enroll' : isFull(e, start) ? 'Waitlist' : 'Sign up'} at ${host(urlOf(e, start))}`;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'their site'; } };
 function sheet(id, start) {
   const e = current = byId[id], a = ahead(e), m = mine.find(x => x.id === id);
@@ -152,9 +154,9 @@ function sheet(id, start) {
   const choose = pick(e) && a.length > 1;
   const dates = choose ? a.map((s, i) => `<label class="pick"><input type="radio" name="when" id="w${i}" value="${s.start}" ${s.start === chosen ? 'checked' : ''}>${nice(s.start)}, ${time(s)}${s.availability ? `, ${esc(s.availability.toLowerCase())}` : ''}</label>`).join('') + (e.recurrence ? esc(e.recurrence) : '')
     : e.sessions.length ? e.sessions.map(s => `${nice(s.start)}, ${time(s)}`).join('<br>') + (e.recurrence ? `<br>${esc(e.recurrence)}` : '') : esc(e.recurrence || 'Arrange with the organizer');
-  const facts = [['When', dates], ['Find it', code(e) && `Search for <b>${esc(code(e))}</b> on the college page`], ['Note', e.unsure ? "We couldn't confirm this today. Check with the organizer." : e.est && EST], ['Where', esc([e.venue, e.address || e.city].filter(Boolean).join(', ')) + (e.geo === 'exact' ? '' : '<br><span class="meta">Exact address not published</span>')], ['Cost', esc(cost(e))], ['Skills', esc(names(e))], ['Level', e.beginner === true ? 'Beginners welcome' : e.beginner === false ? 'Some experience needed' : null], ['Bring', e.bring && esc(e.bring)], ['Age', e.min_age && esc(e.min_age)], ['Spots', !choose && e.availability && esc(e.availability)], ['Checked', e.checked && nice(e.checked)]];
+  const facts = [['When', dates], ['How to join', e.apply && `New students apply to the college first, which is free. Then register for <b>${esc(code(e) || e.title)}</b>. <a href="${esc(e.url)}" target="_blank" rel="noopener">${SEARCH.test(e.url) ? 'Search the college\'s classes' : 'See this class'}</a>`], ['Note', e.unsure ? "We couldn't confirm this today. Check with the organizer." : e.est && EST], ['Where', esc([e.venue, e.address || e.city].filter(Boolean).join(', ')) + (e.geo === 'exact' ? '' : '<br><span class="meta">Exact address not published</span>')], ['Cost', esc(cost(e))], ['Skills', esc(names(e))], ['Level', e.beginner === true ? 'Beginners welcome' : e.beginner === false ? 'Some experience needed' : null], ['Bring', e.bring && esc(e.bring)], ['Age', e.min_age && esc(e.min_age)], ['Spots', !choose && e.availability && esc(e.availability)], ['Checked', e.checked && nice(e.checked)]];
   $('sheet').innerHTML = `${art(e, true)}<p class="credit">Example photo by ${photo(e) ? credit(photo(e)) : ''}</p><button class="x" data-close aria-label="Close">×</button><div class="sheet"><h2 id="dt">${esc(e.title)}</h2><span class="meta">${kind(e)} with ${esc(e.org)}</span><p>${esc(e.desc)}</p><dl>${facts.filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
-    <a class="btn go" id="signup" href="${esc(urlOf(e, chosen))}" target="_blank" rel="noopener">${full(e) || /^full/i.test(slot(e, chosen).availability ?? '') ? 'Waitlist' : 'Sign up'} at ${esc(host(e.url))}</a>
+    <a class="btn go" id="signup" href="${esc(urlOf(e, chosen))}" target="_blank" rel="noopener">${esc(cta(e, chosen))}</a>
     <div class="ask" id="ask" ${m || asking === id ? '' : 'hidden'}><h3>Did you get a spot?</h3><div class="acts"><button class="btn go" data-spot="yes">Yes, I'm in</button><button class="btn" data-spot="wait">Still waiting</button></div></div>
     <button class="btn" data-spot="wait" id="later" ${m || asking === id ? 'hidden' : ''}>Save to my calendar</button></div>`;
   if (!$('sheet').open) $('sheet').showModal();
@@ -306,7 +308,7 @@ document.addEventListener('click', ev => {
   else if (d.ics) apple(d.ics);
   else if (d.remove) { const old = mine; mine = mine.filter(m => m.id !== d.remove); save('mine', mine); drawMine(); toast('Removed here. Cancel with the organizer too.', () => { mine = old; save('mine', mine); drawMine(); }); }
 });
-document.addEventListener('change', ev => { if (ev.target.name === 'when') { chosen = ev.target.value; $('signup').href = urlOf(current, chosen); $('signup').textContent = `${/^full/i.test(slot(current, chosen).availability ?? '') || full(current) ? 'Waitlist' : 'Sign up'} at ${host(urlOf(current, chosen))}`; } });
+document.addEventListener('change', ev => { if (ev.target.name === 'when') { chosen = ev.target.value; $('signup').href = urlOf(current, chosen); $('signup').textContent = cta(current, chosen); } });
 if (!['calendar', 'map', 'list'].includes(view)) view = 'list';
 { const first = LIVE.flatMap(e => ahead(e).map(s => s.start)).sort()[0]; if (first) week = first.slice(0,10); }
 const fromHash = () => { const h = location.hash.slice(1); if (h === 'organizations' || h === 'teach') { side = h === 'teach' ? 'teacher' : 'org'; go('teach'); } else if (h === 'my-calendar') go('mine'); else go('explore'); };

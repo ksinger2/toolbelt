@@ -132,5 +132,46 @@ class Photos(unittest.TestCase):
                 self.assertTrue((site / "photos" / f"{name}.jpg").exists(), name)
 
 
+
+class Seats(unittest.TestCase):
+    CLASS = one(type="class", course={"campus": "Laney", "subject": "CARP", "number": "22"})
+
+    def ask(self, *rows, status=200, old=None):
+        keys = ("campus", "subject", "catalog_nbr", "enrl_stat", "enrl_cap", "enrl_tot")
+        items = [{**dict(zip(keys, r)), "campus": {"value": r[0]}} for r in rows]
+        text = json.dumps({"data": {"CRM": {"p_classes_collection": {"items": items}}}})
+        log = u.defaultdict(list)
+        e = copy.deepcopy(old or self.CLASS)
+        u.check_seats([e], CFG, lambda url, data: (status, text if status == 200 else ""), log)
+        return e, log
+
+    def test_full_class_is_hidden_and_comes_back(self):
+        full, log = self.ask(("Laney", "CARP", "22", "Closed", 25, 25), ("Laney", "CARP", "221", "Open", 25, 1))
+        self.assertTrue(full["closed"])
+        self.assertEqual(len(log["full"]), 1)
+        back, _ = self.ask(("Laney", "CARP", "22", "Closed", 25, 25), ("Laney", "CARP", "22", "Open", 25, 20), old=full)
+        self.assertNotIn("closed", back)
+        self.assertEqual(back["availability"], "5 of 25 spots open")
+
+    def test_waitlist_stays_listed(self):
+        e, _ = self.ask(("Laney", "CARP", "22", "Wait Listed", 25, 25))
+        self.assertEqual((e["availability"], e.get("closed")), ("Full (waitlist open)", None))
+
+    def test_no_answer_or_no_rows_changes_nothing(self):
+        for rows, status in (((), 503), ((), 200)):
+            self.assertEqual(self.ask(*rows, status=status)[0], self.CLASS)
+
+
+class Links(unittest.TestCase):
+    def test_sign_up_button_never_opens_a_schedule(self):
+        for e in json.loads((Path(__file__).resolve().parents[1] / "data/listings.json").read_text()):
+            for link in [e.get("signup") or e["url"], *(s["url"] for s in e["sessions"] if s.get("url"))]:
+                self.assertNotRegex(link, r"(?i)\.pdf|searchclass|courses/search|schedulesearch|class-sched|/schedule/|^https://classes\.", e["title"])
+
+    def test_missing_sign_up_page_is_reported(self):
+        _, log = go([one(signup="https://gone.test/")], {"https://page.test/a": (200, "Stepstool Night January 9"), "https://gone.test/": (404, "")})
+        self.assertEqual(log["bad signup"], ["https://gone.test/"])
+
+
 if __name__ == "__main__":
     unittest.main()

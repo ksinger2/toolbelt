@@ -33,12 +33,12 @@ STOP = {"with", "volunteer", "workshop", "training", "introduction", "class", "b
 
 
 # ---------- small helpers ----------
-def fetch(url):
-    """Return (status, text). Status 0 means no answer."""
+def fetch(url, data=None):
+    """Return (status, text). Status 0 means no answer. With data, it is posted as JSON."""
     for wait in (0, 4):
         time.sleep(wait)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "*/*"})
+            req = urllib.request.Request(url, data=data and json.dumps(data).encode(), headers={"User-Agent": AGENT, "Accept": "*/*", **({"Content-Type": "application/json"} if data else {})})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.status, r.read(60_000_000).decode("utf-8", "ignore")
         except urllib.error.HTTPError as e:
@@ -310,7 +310,7 @@ def refresh(e, text, log):
 def check_pages(listings, get, now, log):
     todo = [e for e in listings if not e.get("source")]
     by_host = defaultdict(list)
-    for u in sorted({e["url"] for e in todo}):
+    for u in sorted({e["url"] for e in todo} | {e["signup"] for e in listings if e.get("signup")}):
         by_host[urllib.parse.urlsplit(u).netloc].append(u)
 
     def visit(urls):  # one site at a time, politely
@@ -324,6 +324,7 @@ def check_pages(listings, get, now, log):
     with ThreadPoolExecutor(12) as pool:
         for got in pool.map(visit, by_host.values()):
             pages.update(got)
+    log["bad signup"] = sorted({e["signup"] for e in listings if e.get("signup") and pages[e["signup"]][0] in (404, 410)})
     results = []
     for e in todo:
         status, text = pages[e["url"]]
@@ -345,8 +346,42 @@ def check_pages(listings, get, now, log):
             e["fails"] = sorted({*e.get("fails", []), today})
 
 
+# ---------- open seats ----------
+def check_seats(listings, cfg, ask, log):
+    """Laney, Alameda and Merritt publish which classes are open. Full ones are hidden until a spot opens."""
+    todo = [e for e in listings if e.get("course")]
+    if not todo or not cfg.get("seats"):
+        return
+    anyof = ", ".join("{subject__contains: %s, catalog_nbr__contains: %s}" % (json.dumps(c["subject"]), json.dumps(c["number"])) for c in (e["course"] for e in todo))
+    query = ("query { CRM { p_classes_collection(limit: 100, filter: {strm_descr__contains: %s, OR: [%s]}) "
+             "{ items { campus subject catalog_nbr enrl_stat enrl_cap enrl_tot } } } }" % (json.dumps(cfg["seats"]["term"]), anyof))
+    word = lambda v: str(v.get("value") if isinstance(v, dict) else v).strip()
+    try:
+        status, text = ask(cfg["seats"]["url"], {"query": query})
+        rows = [{k: word(v) for k, v in r.items()} for r in json.loads(text)["data"]["CRM"]["p_classes_collection"]["items"]]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        log["feed down"].append("Peralta open seats")
+        return
+    for e in todo:
+        c = e["course"]
+        mine = [r for r in rows if (r["campus"], r["subject"], r["catalog_nbr"]) == (c["campus"], c["subject"], c["number"]) and float(r["enrl_cap"] if r["enrl_cap"] not in ("None", "") else 0) > 0]
+        if not mine:
+            log["mismatch"].append(f"{e['title']}: not in the college's class list")
+            continue
+        e.pop("closed", None)
+        opened = [r for r in mine if r["enrl_stat"] == "Open"]
+        if opened:
+            r = max(opened, key=lambda r: float(r["enrl_cap"]) - float(r["enrl_tot"]))
+            e["availability"] = f"{float(r['enrl_cap']) - float(r['enrl_tot']):.0f} of {float(r['enrl_cap']):.0f} spots open"
+        elif any("wait" in r["enrl_stat"].lower() for r in mine):
+            e["availability"] = "Full (waitlist open)"
+        else:
+            e["availability"], e["closed"] = "Full", True
+            log["full"].append(e["title"])
+
+
 # ---------- run ----------
-def run(listings, cfg, get=fetch, now=None):
+def run(listings, cfg, get=fetch, now=None, ask=fetch):
     now = now or dt.datetime.now(TZ).strftime("%Y-%m-%dT%H:%M")
     log = defaultdict(list)
     with ThreadPoolExecutor(6) as pool:
@@ -360,6 +395,7 @@ def run(listings, cfg, get=fetch, now=None):
             e["checked"] = now[:10]
         listings = merge_feed(listings, feed, fresh, log)
     check_pages(listings, get, now, log)
+    check_seats(listings, cfg, ask, log)
     alive = []
     for e in listings:
         recurring = e["type"] == "class" and e.get("recurrence")
@@ -380,7 +416,7 @@ def visible(e):
 def write_site(listings, today, path):
     rows = []
     for e in sorted(listings, key=lambda e: (e["sessions"][0]["start"] if e["sessions"] else "9", e["title"])):
-        row = {k: v for k, v in e.items() if k not in ("evidence", "check", "source", "feed_id", "fails") and v not in (None, False)}
+        row = {k: v for k, v in e.items() if k not in ("evidence", "check", "course", "source", "feed_id", "fails") and v not in (None, False)}
         if not visible(e):
             row["hidden"] = True
         elif e.get("fails"):
@@ -396,8 +432,8 @@ def main():
     cfg = json.loads((data / "sources.json").read_text())
     listings, log = run(listings, cfg)
     today = dt.datetime.now(TZ).strftime("%Y-%m-%d")
-    lines = [f"# Daily pull, {today}", "", f"{before} listings before, {len(listings)} now, {sum(map(visible, listings))} showing.", ""]
-    names = {"added": "New", "changed": "Changed", "removed": "Removed", "merged": "Duplicates merged", "ended": "Ended", "cancelled": "Cancelled", "gone": "Page gone",
+    lines = [f"# Daily pull, {today}", "", f"{before} listings before, {len(listings)} now, {sum(visible(e) and not e.get('closed') for e in listings)} showing.", ""]
+    names = {"added": "New", "changed": "Changed", "removed": "Removed", "merged": "Duplicates merged", "ended": "Ended", "cancelled": "Cancelled", "gone": "Page gone", "bad signup": "Sign-up page gone, needs a new link", "full": "Full, hidden until a spot opens",
              "mismatch": "Couldn't confirm", "blocked": "Site blocked the check (kept as is)", "feed down": "Calendars that didn't answer"}
     for k, name in names.items():
         if log[k]:

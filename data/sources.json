@@ -718,5 +718,6 @@
         "tools1"
       ]
     }
-  ]
+  ],
+ "seats": {"url": "https://laney.edu/hs/serverless/searchFilterGraphql", "term": "2027 Spring"}
 }
