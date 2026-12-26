@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from collections import defaultdict
@@ -100,7 +101,7 @@ class Data(unittest.TestCase):
     def test_every_college_class_is_checked(self):
         colleges = json.loads((ROOT / "data/sources.json").read_text())["colleges"]
         for e in json.loads((ROOT / "data/listings.json").read_text()):
-            if e.get("apply"):
+            if e.get("apply") or e["org"] in colleges and re.search(r"\([A-Z]+ [\w.]+\)$", e["title"]):
                 self.assertTrue(e.get("course") or e["org"] in colleges and set(e["seats"]["sections"]) == {s["start"] for s in e["sessions"]}, e["title"])
 
 

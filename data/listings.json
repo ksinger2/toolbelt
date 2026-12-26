@@ -3264,15 +3264,18 @@
   "sessions": [
    {
     "start": "2027-02-02T18:00",
-    "end": "2027-02-02T21:15"
+    "end": "2027-02-02T21:15",
+    "availability": "22 of 35 spots open"
    },
    {
     "start": "2027-02-03T18:00",
-    "end": "2027-02-03T21:50"
+    "end": "2027-02-03T21:50",
+    "availability": "15 of 32 spots open"
    },
    {
     "start": "2027-02-06T09:00",
-    "end": "2027-02-06T16:20"
+    "end": "2027-02-06T16:20",
+    "availability": "24 of 32 spots open"
    }
   ],
   "choose": true,
@@ -3289,11 +3292,19 @@
   "desc": "Use hand and power tools on basic carpentry projects. Needs an OSHA 10 card, or take the free OSHA 10 class (ADED 740) too.",
   "bring": null,
   "min_age": null,
-  "availability": "Open seats on Dec 25: Mon/Wed 15 of 32, Tue/Thu 22 of 35, Sat 24 of 32",
+  "availability": null,
   "url": "https://petaluma.santarosa.edu/carpentry",
   "checked": "2026-12-26",
   "check": "title",
-  "photo": "drill2"
+  "photo": "drill2",
+  "seats": {
+   "code": "ADED 739",
+   "sections": {
+    "2027-02-02T18:00": "32305",
+    "2027-02-03T18:00": "32304",
+    "2027-02-06T09:00": "32306"
+   }
+  }
  },
  {
   "id": "ec4c88c09",
