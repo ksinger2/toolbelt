@@ -20,8 +20,9 @@ sites with The Events Calendar, and `ics` for Google Calendar and other iCal lin
 **To add one listing,** copy an entry in `data/listings.json` and give it a new `id`.
 `url` is the page the daily check reads. If people sign up somewhere else, put that page in `signup`.
 For colleges, `signup` is the "how to enroll" page and `apply` is true.
-Laney, Alameda and Merritt classes have a `course`: the daily run looks up open seats and hides full
-classes until a spot opens. Update the term under `seats` in `data/sources.json` each semester.
+Laney, Alameda and Merritt classes have a `course`: the daily run looks up open seats.
+Anything whose `availability` starts with "Full" is not shown, and full dates are left out. Other colleges'
+`availability` is typed in by hand, so those stay hidden until someone updates them. Update the term under `seats` in `data/sources.json` each semester.
 
 ## Forms
 

@@ -148,12 +148,18 @@ class Seats(unittest.TestCase):
     def test_full_class_is_hidden_and_comes_back(self):
         full, log = self.ask(("Laney", "CARP", "22", "Closed", 25, 25), ("Laney", "CARP", "221", "Open", 25, 1))
         self.assertTrue(full["closed"])
-        self.assertEqual(len(log["full"]), 1)
         back, _ = self.ask(("Laney", "CARP", "22", "Closed", 25, 25), ("Laney", "CARP", "22", "Open", 25, 20), old=full)
         self.assertNotIn("closed", back)
         self.assertEqual(back["availability"], "5 of 25 spots open")
 
-    def test_waitlist_stays_listed(self):
+    def test_full_things_are_not_shown(self):
+        now = "2026-12-26T09:00"
+        day = lambda d, a: {"start": f"2027-01-{d}T09:00", "end": None, "availability": a}
+        self.assertTrue(u.is_full({"type": "class", "sessions": [], "availability": "Full, with 7 on the waitlist"}, now))
+        self.assertTrue(u.is_full({"type": "workshop", "choose": True, "sessions": [day("05", "Full"), day("06", "Full")]}, now))
+        self.assertFalse(u.is_full({"type": "workshop", "choose": True, "sessions": [day("05", "Full"), day("06", "2 of 4 spots open")]}, now))
+
+    def test_waitlist_is_marked_full(self):
         e, _ = self.ask(("Laney", "CARP", "22", "Wait Listed", 25, 25))
         self.assertEqual((e["availability"], e.get("closed")), ("Full (waitlist open)", None))
 

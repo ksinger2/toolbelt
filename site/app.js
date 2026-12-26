@@ -21,11 +21,13 @@ const ahead = e => e.sessions.filter(s => (s.start.length < 16 ? s.start : s.sta
 /* a workshop or class is one enrolment: once it has started, it is no longer offered */
 const pick = e => e.type === 'volunteer' || e.choose;
 const full = e => pick(e) && e.sessions.some(s => 'availability' in s) ? ahead(e).every(s => /^full/i.test(s.availability ?? '')) : /^full/i.test(e.availability ?? '');
+/* full things are never listed, and full dates are never offered */
+const spots = e => pick(e) ? ahead(e).filter(s => !/^full/i.test(s.availability ?? '')) : ahead(e);
 const slot = (e, start) => e.sessions.find(s => s.start === start) ?? {};
 const urlOf = (e, start) => slot(e, start).url || e.signup || e.url;
 const EST = 'First class worked out from the term start. Confirm it with the college.';
 const open = e => !e.sessions.length || (pick(e) ? ahead(e).length : ahead(e).length === e.sessions.length);
-const LIVE = EVENTS.filter(e => !e.hidden && !e.closed && open(e)).sort((a, b) => (ahead(a)[0]?.start ?? '9').localeCompare(ahead(b)[0]?.start ?? '9'));
+const LIVE = EVENTS.filter(e => !e.hidden && !e.closed && !full(e) && open(e)).sort((a, b) => (spots(a)[0]?.start ?? '9').localeCompare(spots(b)[0]?.start ?? '9'));
 
 /* ---- state, remembered on this device ---- */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('toolbelt.' + k)) ?? d; } catch { return d; } };
@@ -50,16 +52,16 @@ const code = e => e.title.match(/\(([A-Z][^)]*\d[^)]*|[A-Z ]+)\)$/)?.[1];
 
 /* ---- shared bits ---- */
 const names = e => e.skills.map(s => SKILLS[s]).filter(Boolean).join(', ');
-const when = e => { const a = ahead(e); if (!a.length) return e.recurrence || 'Dates arranged with organizer'; const more = e.sessions.length > 1 ? (pick(e) ? ` (${a.length} ${e.type === 'class' ? 'options' : 'dates'})` : ` (${e.sessions.length} sessions)`) : ''; return `${e.type === 'class' && e.recurrence ? 'Starts ' : ''}${nice(a[0].start)}, ${time(a[0])}${more}`; };
+const when = e => { const a = spots(e); if (!a.length) return e.recurrence || 'Dates arranged with organizer'; const more = e.sessions.length > 1 ? (pick(e) ? ` (${a.length} ${e.type === 'class' ? 'options' : 'dates'})` : ` (${e.sessions.length} sessions)`) : ''; return `${e.type === 'class' && e.recurrence ? 'Starts ' : ''}${nice(a[0].start)}, ${time(a[0])}${more}`; };
 const kind = e => `${KIND[e.type]}`;
 const cost = e => e.cost || (e.type === 'volunteer' ? 'No fee listed' : 'Cost not listed');
-const row = (e, s) => `<button class="row" data-open="${e.id}"${s ? ` data-start="${s.start}"` : ''}>${art(e)}<span><h3>${esc(e.title)}</h3><span class="when">${esc(s ? time(s) : when(e))}</span><span class="desc">${esc(e.desc)}</span><span class="meta">${kind(e)}, ${esc(e.city)}${full(e) ? ', waitlist only' : e.cost ? ', ' + esc(e.cost) : ''}</span></span></button>`;
+const row = (e, s) => `<button class="row" data-open="${e.id}"${s ? ` data-start="${s.start}"` : ''}>${art(e)}<span><h3>${esc(e.title)}</h3><span class="when">${esc(s ? time(s) : when(e))}</span><span class="desc">${esc(e.desc)}</span><span class="meta">${kind(e)}, ${esc(e.city)}${e.cost ? ', ' + esc(e.cost) : ''}</span></span></button>`;
 const isFree = e => (e.type === 'volunteer' && !e.cost) || /^\s*(free|\$0\b)/i.test(e.cost ?? '');
 const weekend = s => [0, 6].includes(day(s.start).getDay());
 const evening = s => s.start.length >= 16 && +s.start.slice(11,13) >= 17;
 const FILTERS = {volunteer:'Volunteer', workshop:'Workshops', class:'Classes', free:'No fee', weekend:'Weekends', evening:'Evenings', beginner:'Beginners welcome'};
 /* narrow to the sessions that suit the weekend and evening filters */
-const fits = e => ahead(e).filter(s => { const w = filters.has('weekend'), v = filters.has('evening'); return !(w || v) || (w && weekend(s)) || (v && evening(s)); });
+const fits = e => spots(e).filter(s => { const w = filters.has('weekend'), v = filters.has('evening'); return !(w || v) || (w && weekend(s)) || (v && evening(s)); });
 const shown = () => LIVE.filter(e => {
   const t = Object.keys(KIND).filter(k => filters.has(k));
   return (!skills.size || e.skills.some(s => skills.has(s))) && (!t.length || t.includes(e.type)) && (!filters.has('free') || isFree(e)) && (!filters.has('beginner') || e.beginner) && (!(filters.has('weekend') || filters.has('evening')) || fits(e).length);
@@ -149,12 +151,12 @@ const isFull = (e, start) => full(e) || /^full/i.test(slot(e, start).availabilit
 const cta = (e, start) => `${e.apply ? 'How to enroll' : isFull(e, start) ? 'Waitlist' : 'Sign up'} at ${host(urlOf(e, start))}`;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'their site'; } };
 function sheet(id, start) {
-  const e = current = byId[id], a = ahead(e), m = mine.find(x => x.id === id);
+  const e = current = byId[id], m = mine.find(x => x.id === id), a = ahead(e).filter(s => s.start === m?.start || spots(e).includes(s));
   chosen = start ?? (e.sessions.some(s => s.start === m?.start) ? m.start : null) ?? (pick(e) && a.find(s => !/^full/i.test(s.availability ?? '')) || a[0])?.start ?? null;
   const choose = pick(e) && a.length > 1;
   const dates = choose ? a.map((s, i) => `<label class="pick"><input type="radio" name="when" id="w${i}" value="${s.start}" ${s.start === chosen ? 'checked' : ''}>${nice(s.start)}, ${time(s)}${s.availability ? `, ${esc(s.availability.toLowerCase())}` : ''}</label>`).join('') + (e.recurrence ? esc(e.recurrence) : '')
     : e.sessions.length ? e.sessions.map(s => `${nice(s.start)}, ${time(s)}`).join('<br>') + (e.recurrence ? `<br>${esc(e.recurrence)}` : '') : esc(e.recurrence || 'Arrange with the organizer');
-  const facts = [['When', dates], ['How to join', e.apply && `New students apply to the college first, which is free. Then register for <b>${esc(code(e) || e.title)}</b>. <a href="${esc(e.url)}" target="_blank" rel="noopener">${SEARCH.test(e.url) ? 'Search the college\'s classes' : 'See this class'}</a>`], ['Note', e.unsure ? "We couldn't confirm this today. Check with the organizer." : e.est && EST], ['Where', esc([e.venue, e.address || e.city].filter(Boolean).join(', ')) + (e.geo === 'exact' ? '' : '<br><span class="meta">Exact address not published</span>')], ['Cost', esc(cost(e))], ['Skills', esc(names(e))], ['Level', e.beginner === true ? 'Beginners welcome' : e.beginner === false ? 'Some experience needed' : null], ['Bring', e.bring && esc(e.bring)], ['Age', e.min_age && esc(e.min_age)], ['Spots', !choose && e.availability && esc(e.availability)], ['Checked', e.checked && nice(e.checked)]];
+  const facts = [['When', dates], ['How to join', e.apply && `You can take just this class, with no degree needed. New students apply to the college once, then register for <b>${esc(code(e) || e.title)}</b>. Check the class page for any required earlier classes. <a href="${esc(e.url)}" target="_blank" rel="noopener">${SEARCH.test(e.url) ? 'Search the college\'s classes' : 'See this class'}</a>`], ['Note', e.unsure ? "We couldn't confirm this today. Check with the organizer." : e.est && EST], ['Where', esc([e.venue, e.address || e.city].filter(Boolean).join(', ')) + (e.geo === 'exact' ? '' : '<br><span class="meta">Exact address not published</span>')], ['Cost', esc(cost(e))], ['Skills', esc(names(e))], ['Level', e.beginner === true ? 'Beginners welcome' : e.beginner === false ? 'Some experience needed' : null], ['Bring', e.bring && esc(e.bring)], ['Age', e.min_age && esc(e.min_age)], ['Spots', !choose && e.availability && esc(e.availability)], ['Checked', e.checked && nice(e.checked)]];
   $('sheet').innerHTML = `${art(e, true)}<p class="credit">Example photo by ${photo(e) ? credit(photo(e)) : ''}</p><button class="x" data-close aria-label="Close">×</button><div class="sheet"><h2 id="dt">${esc(e.title)}</h2><span class="meta">${kind(e)} with ${esc(e.org)}</span><p>${esc(e.desc)}</p><dl>${facts.filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
     <a class="btn go" id="signup" href="${esc(urlOf(e, chosen))}" target="_blank" rel="noopener">${esc(cta(e, chosen))}</a>
     <div class="ask" id="ask" ${m || asking === id ? '' : 'hidden'}><h3>Did you get a spot?</h3><div class="acts"><button class="btn go" data-spot="yes">Yes, I'm in</button><button class="btn" data-spot="wait">Still waiting</button></div></div>
@@ -310,7 +312,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => { if (ev.target.name === 'when') { chosen = ev.target.value; $('signup').href = urlOf(current, chosen); $('signup').textContent = cta(current, chosen); } });
 if (!['calendar', 'map', 'list'].includes(view)) view = 'list';
-{ const first = LIVE.flatMap(e => ahead(e).map(s => s.start)).sort()[0]; if (first) week = first.slice(0,10); }
+{ const first = LIVE.flatMap(e => spots(e).map(s => s.start)).sort()[0]; if (first) week = first.slice(0,10); }
 const fromHash = () => { const h = location.hash.slice(1); if (h === 'organizations' || h === 'teach') { side = h === 'teach' ? 'teacher' : 'org'; go('teach'); } else if (h === 'my-calendar') go('mine'); else go('explore'); };
 addEventListener('hashchange', fromHash); fromHash();
 }

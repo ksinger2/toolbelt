@@ -377,7 +377,6 @@ def check_seats(listings, cfg, ask, log):
             e["availability"] = "Full (waitlist open)"
         else:
             e["availability"], e["closed"] = "Full", True
-            log["full"].append(e["title"])
 
 
 # ---------- run ----------
@@ -405,12 +404,21 @@ def run(listings, cfg, get=fetch, now=None, ask=fetch):
             log["ended"].append(e["title"])
         else:
             alive.append(e)
+    log["full"] = [f"{e['title']} ({e['org']})" for e in alive if visible(e) and is_full(e, now)]
     add_photos(alive, cfg["photos"])
     return alive, log
 
 
 def visible(e):
     return not e.get("cancelled") and len(e.get("fails", [])) < HIDE_AFTER
+
+
+def is_full(e, now):
+    """Same rule as the site: full things are not shown, waitlist or not."""
+    full = lambda x: str(x.get("availability") or "").lower().startswith("full")
+    if (e["type"] == "volunteer" or e.get("choose")) and any("availability" in s for s in e["sessions"]):
+        return all(full(s) for s in e["sessions"] if upcoming(s, now))
+    return bool(e.get("closed")) or full(e)
 
 
 def write_site(listings, today, path):
@@ -432,8 +440,8 @@ def main():
     cfg = json.loads((data / "sources.json").read_text())
     listings, log = run(listings, cfg)
     today = dt.datetime.now(TZ).strftime("%Y-%m-%d")
-    lines = [f"# Daily pull, {today}", "", f"{before} listings before, {len(listings)} now, {sum(visible(e) and not e.get('closed') for e in listings)} showing.", ""]
-    names = {"added": "New", "changed": "Changed", "removed": "Removed", "merged": "Duplicates merged", "ended": "Ended", "cancelled": "Cancelled", "gone": "Page gone", "bad signup": "Sign-up page gone, needs a new link", "full": "Full, hidden until a spot opens",
+    lines = [f"# Daily pull, {today}", "", f"{before} listings before, {len(listings)} now, {sum(map(visible, listings)) - len(log['full'])} showing.", ""]
+    names = {"added": "New", "changed": "Changed", "removed": "Removed", "merged": "Duplicates merged", "ended": "Ended", "cancelled": "Cancelled", "gone": "Page gone", "bad signup": "Sign-up page gone, needs a new link", "full": "Full, not shown",
              "mismatch": "Couldn't confirm", "blocked": "Site blocked the check (kept as is)", "feed down": "Calendars that didn't answer"}
     for k, name in names.items():
         if log[k]:
