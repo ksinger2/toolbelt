@@ -4257,87 +4257,6 @@
   "photo": "build6"
  },
  {
-  "title": "Bridgeport Mill (Equipment Training)",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "tools"
-  ],
-  "desc": "Welcome to the world of metal machining! In this hands-on tool training, you'll learn to use a Bridgeport 3-axis manual mill to machine parts, starting with a…",
-  "cost": null,
-  "min_age": "16+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518341",
-  "availability": "Full",
-  "beginner": null,
-  "source": "maker-nexus",
-  "choose": true,
-  "sessions": [
-   {
-    "start": "2026-12-27T15:30",
-    "end": "2026-12-27T18:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518341",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-02T15:30",
-    "end": "2027-01-02T18:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7476877",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-17T13:00",
-    "end": "2027-01-17T16:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539567",
-    "availability": "Full"
-   }
-  ],
-  "id": "e4b0ec929",
-  "feed_id": "e4b0ec929",
-  "checked": "2026-12-25",
-  "photo": "mlathe1"
- },
- {
-  "title": "Small Appliance Repair",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "repair",
-   "electrical"
-  ],
-  "desc": "Open up household gadgets, see how they are built, and use simple tools to find and fix faults.",
-  "cost": "$70",
-  "min_age": "15+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
-  "availability": "5 of 6 spots open",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-14T19:30",
-    "end": "2027-01-14T22:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
-    "availability": "5 of 6 spots open"
-   }
-  ],
-  "id": "e81c96a24",
-  "feed_id": "eb7ad3b96",
-  "checked": "2026-12-25",
-  "photo": "cafe1"
- },
- {
   "title": "Woodshop I: Tools for Wood Preparation (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4517,40 +4436,6 @@
   "photo": "saw3"
  },
  {
-  "title": "Advanced Metal Lathe - Threads & Knurls",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "tools"
-  ],
-  "desc": "To take your metal lathe skills to the next level. In this class, you’ll make your own dead-blow tool while learning intermediate techniques for working on…",
-  "cost": null,
-  "min_age": "16+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518438",
-  "availability": "1 of 2 spots open",
-  "beginner": null,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-10T17:00",
-    "end": "2027-01-10T20:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518438",
-    "availability": "1 of 2 spots open"
-   }
-  ],
-  "id": "e4280ca7e",
-  "feed_id": "e4280ca7e",
-  "checked": "2026-12-25",
-  "photo": "mlathe2"
- },
- {
   "title": "Introduction to Lathe (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4682,6 +4567,86 @@
   "photo": "weld4"
  },
  {
+  "title": "Bridgeport Mill (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "tools"
+  ],
+  "desc": "Welcome to the world of metal machining! In this hands-on tool training, you'll learn to use a Bridgeport 3-axis manual mill to machine parts, starting with a…",
+  "cost": null,
+  "min_age": "16+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518341",
+  "availability": "Full",
+  "beginner": null,
+  "source": "maker-nexus",
+  "choose": true,
+  "sessions": [
+   {
+    "start": "2026-12-27T15:30",
+    "end": "2026-12-27T18:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518341",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-02T15:30",
+    "end": "2027-01-02T18:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7476877",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-17T13:00",
+    "end": "2027-01-17T16:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539567",
+    "availability": "Full"
+   }
+  ],
+  "id": "e4b0ec929",
+  "feed_id": "e4b0ec929",
+  "checked": "2026-12-25",
+  "photo": "mlathe1"
+ },
+ {
+  "title": "Advanced Metal Lathe - Threads & Knurls",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "tools"
+  ],
+  "desc": "To take your metal lathe skills to the next level. In this class, you’ll make your own dead-blow tool while learning intermediate techniques for working on…",
+  "cost": null,
+  "min_age": "16+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518438",
+  "availability": "1 of 2 spots open",
+  "beginner": null,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-10T17:00",
+    "end": "2027-01-10T20:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518438",
+    "availability": "1 of 2 spots open"
+   }
+  ],
+  "id": "e4280ca7e",
+  "feed_id": "e4280ca7e",
+  "checked": "2026-12-25",
+  "photo": "mlathe2"
+ },
+ {
   "title": "Clausing Metal Lathe (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4722,6 +4687,41 @@
   "photo": "mlathe2"
  },
  {
+  "title": "Small Appliance Repair",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "repair",
+   "electrical"
+  ],
+  "desc": "Open up household gadgets, see how they are built, and use simple tools to find and fix faults.",
+  "cost": "$70",
+  "min_age": "15+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
+  "availability": "5 of 6 spots open",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-14T19:30",
+    "end": "2027-01-14T22:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
+    "availability": "5 of 6 spots open"
+   }
+  ],
+  "id": "e81c96a24",
+  "feed_id": "eb7ad3b96",
+  "checked": "2026-12-25",
+  "photo": "cafe1"
+ },
+ {
   "title": "Basic Wood Box Building",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4756,112 +4756,6 @@
   "feed_id": "edcb82976",
   "checked": "2026-12-25",
   "photo": "wood2"
- },
- {
-  "title": "Soldering for Electronics (Equipment Training)",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "electrical",
-   "repair"
-  ],
-  "desc": "Solder components and wires, splice old cables back together, and learn to undo mistakes.",
-  "cost": "$45",
-  "min_age": "13+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
-  "availability": "3 of 6 spots open",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-09T14:00",
-    "end": "2027-01-09T16:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
-    "availability": "3 of 6 spots open"
-   }
-  ],
-  "id": "e962c24de",
-  "feed_id": "ea0858faf",
-  "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, natural-fiber clothes",
-  "photo": "solder2"
- },
- {
-  "title": "Tools for Metal Cutting & Drilling (Equipment Training)",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "tools"
-  ],
-  "desc": "Measure, mark, cut and drill steel and aluminum with the basic tools found in every metal shop.",
-  "cost": "$50",
-  "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616473",
-  "availability": "Full",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-09T16:00",
-    "end": "2027-01-09T18:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616473",
-    "availability": "Full"
-   }
-  ],
-  "id": "e21e0c8ae",
-  "feed_id": "ef4508899",
-  "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, form-fitting natural-fiber clothes; no rings",
-  "photo": "drill3"
- },
- {
-  "title": "Home Electrical Repair I: Switches, Outlets, & 120v Circuits",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "electrical",
-   "repair"
-  ],
-  "desc": "Replace a switch, an outlet and a ceiling light on a life-size open wall, and check that outlets are wired correctly.",
-  "cost": "$70",
-  "min_age": "15+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
-  "availability": "4 of 8 spots open",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-14T16:30",
-    "end": "2027-01-14T19:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
-    "availability": "4 of 8 spots open"
-   }
-  ],
-  "id": "e649790be",
-  "feed_id": "e1fa5b892",
-  "checked": "2026-12-25",
-  "photo": "elec3"
  },
  {
   "title": "Basic Home Repair",
@@ -4900,7 +4794,7 @@
   "photo": "siding"
  },
  {
-  "title": "Router Fundamentals (Equipment Training)",
+  "title": "Tools for Metal Cutting & Drilling (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
   "venue": "Maker Nexus",
@@ -4910,30 +4804,135 @@
   "lng": -122.0056,
   "geo": "exact",
   "skills": [
-   "woodworking",
    "tools"
   ],
-  "desc": "Shape edges and cut channels with handheld, plunge and table routers. Woodshop I and II suggested first.",
+  "desc": "Measure, mark, cut and drill steel and aluminum with the basic tools found in every metal shop.",
   "cost": "$50",
   "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616473",
   "availability": "Full",
-  "beginner": null,
+  "beginner": true,
   "source": "maker-nexus",
   "choose": false,
   "sessions": [
    {
-    "start": "2027-02-25T17:30",
-    "end": "2027-02-25T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
+    "start": "2027-01-09T16:00",
+    "end": "2027-01-09T18:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616473",
     "availability": "Full"
    }
   ],
-  "id": "e7377263b",
-  "feed_id": "e914dda3f",
+  "id": "e21e0c8ae",
+  "feed_id": "ef4508899",
   "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
-  "photo": "saw2"
+  "bring": "Closed-toe shoes, long pants, form-fitting natural-fiber clothes; no rings",
+  "photo": "drill3"
+ },
+ {
+  "title": "Soldering for Electronics (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "electrical",
+   "repair"
+  ],
+  "desc": "Solder components and wires, splice old cables back together, and learn to undo mistakes.",
+  "cost": "$45",
+  "min_age": "13+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
+  "availability": "3 of 6 spots open",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-09T14:00",
+    "end": "2027-01-09T16:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
+    "availability": "3 of 6 spots open"
+   }
+  ],
+  "id": "e962c24de",
+  "feed_id": "ea0858faf",
+  "checked": "2026-12-25",
+  "bring": "Closed-toe shoes, long pants, natural-fiber clothes",
+  "photo": "solder2"
+ },
+ {
+  "title": "Home Electrical Repair I: Switches, Outlets, & 120v Circuits",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "electrical",
+   "repair"
+  ],
+  "desc": "Replace a switch, an outlet and a ceiling light on a life-size open wall, and check that outlets are wired correctly.",
+  "cost": "$70",
+  "min_age": "15+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
+  "availability": "4 of 8 spots open",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-14T16:30",
+    "end": "2027-01-14T19:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
+    "availability": "4 of 8 spots open"
+   }
+  ],
+  "id": "e649790be",
+  "feed_id": "e1fa5b892",
+  "checked": "2026-12-25",
+  "photo": "elec3"
+ },
+ {
+  "title": "Sheet Metal Basics (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "tools"
+  ],
+  "desc": "Plan, shear, notch, punch and bend sheet metal into a small box to take home.",
+  "cost": "$65",
+  "min_age": "14+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616467",
+  "availability": "Full",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-09T12:00",
+    "end": "2027-01-09T15:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616467",
+    "availability": "Full"
+   }
+  ],
+  "id": "e8db8940b",
+  "feed_id": "e920f86f3",
+  "checked": "2026-12-25",
+  "bring": "Closed-toe shoes, long pants, form-fitting natural-fiber clothes; no rings",
+  "photo": "sheet"
  },
  {
   "title": "Wood Joinery for Picture Frames",
@@ -4971,7 +4970,7 @@
   "photo": "saw1"
  },
  {
-  "title": "Sheet Metal Basics (Equipment Training)",
+  "title": "Router Fundamentals (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
   "venue": "Maker Nexus",
@@ -4981,29 +4980,30 @@
   "lng": -122.0056,
   "geo": "exact",
   "skills": [
+   "woodworking",
    "tools"
   ],
-  "desc": "Plan, shear, notch, punch and bend sheet metal into a small box to take home.",
-  "cost": "$65",
+  "desc": "Shape edges and cut channels with handheld, plunge and table routers. Woodshop I and II suggested first.",
+  "cost": "$50",
   "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616467",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
   "availability": "Full",
-  "beginner": true,
+  "beginner": null,
   "source": "maker-nexus",
   "choose": false,
   "sessions": [
    {
-    "start": "2027-01-09T12:00",
-    "end": "2027-01-09T15:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616467",
+    "start": "2027-02-25T17:30",
+    "end": "2027-02-25T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
     "availability": "Full"
    }
   ],
-  "id": "e8db8940b",
-  "feed_id": "e920f86f3",
+  "id": "e7377263b",
+  "feed_id": "e914dda3f",
   "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, form-fitting natural-fiber clothes; no rings",
-  "photo": "sheet"
+  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
+  "photo": "saw2"
  },
  {
   "title": "Metal Lathe Class",
