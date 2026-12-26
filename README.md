@@ -36,5 +36,6 @@ A skill a teacher typed in is in `teacher_signups.other_skill`.
 
 ## Hosting
 
-GitHub Pages is the current host. `wrangler.jsonc` is ready for Cloudflare: import this repository
-under Workers & Pages, and every push goes online by itself. Add the new address to `sites`.
+GitHub Pages is the current host. The new home is toolbelt.backtoirl.com on Cloudflare: import this
+repository under Workers & Pages and `wrangler.jsonc` sets up the subdomain. Every push then goes
+online by itself. The main backtoirl.com site is separate; don't add it here.

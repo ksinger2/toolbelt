@@ -2,5 +2,8 @@
   // Lets Cloudflare put the website online straight from this repository.
   "name": "toolbelt",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  // Only this subdomain. The main backtoirl.com site is separate.
+  "routes": [{ "pattern": "toolbelt.backtoirl.com", "custom_domain": true }],
+  "workers_dev": true
 }
