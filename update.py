@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import seats
+
 ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("America/Los_Angeles")
 AGENT = "toolbelt-daily-check/1.0"
@@ -289,6 +291,12 @@ def look(e, status, text, now):
 
 def refresh(e, text, log):
     """Take a new time or sold-out state from the page's own event data (Eventbrite and similar)."""
+    if e.get("soldout"):  # a page that says in words when it is full
+        if re.search(r"sold out|registration (is |has )?closed|added to (the )?waitlist|join (the |our )?waitlist", clean(re.sub(r"<(script|style).*?</\1>", "", text, flags=re.S)), re.I):
+            e["availability"] = "Full (sold out)"
+        elif norm(e["title"]).split()[0] in text.lower() and str(e.get("availability")).startswith("Full"):
+            e["availability"] = "Spots open"
+        return
     events = list(json_ld(text))
     if len(events) != 1 or len(e["sessions"]) != 1 or "eventbrite." not in e["url"]:
         return
@@ -379,8 +387,32 @@ def check_seats(listings, cfg, ask, log):
             e["availability"], e["closed"] = "Full", True
 
 
+def check_colleges(listings, cfg, read, log):
+    """Every other college: read its own class search. If it doesn't answer, nothing changes."""
+    by_org = defaultdict(list)
+    for e in listings:
+        if e.get("seats") and e["org"] in cfg.get("colleges", {}):
+            by_org[e["org"]].append(e)
+
+    def visit(org):
+        try:
+            return read(cfg["colleges"][org], [e["seats"] for e in by_org[org]])
+        except Exception as e:  # any surprise from one site must not stop the others
+            print(f"{org} open spots: {type(e).__name__}: {e}", file=sys.stderr)
+            return None
+    with ThreadPoolExecutor(6) as pool:
+        answers = list(pool.map(visit, by_org))
+    for org, found in zip(by_org, answers):
+        if not found:
+            log["feed down"].append(f"{org} open spots")
+            continue
+        for e in by_org[org]:
+            if not seats.apply(e, found):
+                log["mismatch"].append(f"{e['title']} ({org}): not in the college's class list")
+
+
 # ---------- run ----------
-def run(listings, cfg, get=fetch, now=None, ask=fetch):
+def run(listings, cfg, get=fetch, now=None, ask=fetch, read=seats.read_college):
     now = now or dt.datetime.now(TZ).strftime("%Y-%m-%dT%H:%M")
     log = defaultdict(list)
     with ThreadPoolExecutor(6) as pool:
@@ -395,6 +427,7 @@ def run(listings, cfg, get=fetch, now=None, ask=fetch):
         listings = merge_feed(listings, feed, fresh, log)
     check_pages(listings, get, now, log)
     check_seats(listings, cfg, ask, log)
+    check_colleges(listings, cfg, read, log)
     alive = []
     for e in listings:
         recurring = e["type"] == "class" and e.get("recurrence")
@@ -424,7 +457,7 @@ def is_full(e, now):
 def write_site(listings, today, path):
     rows = []
     for e in sorted(listings, key=lambda e: (e["sessions"][0]["start"] if e["sessions"] else "9", e["title"])):
-        row = {k: v for k, v in e.items() if k not in ("evidence", "check", "course", "source", "feed_id", "fails") and v not in (None, False)}
+        row = {k: v for k, v in e.items() if k not in ("evidence", "check", "course", "seats", "soldout", "source", "feed_id", "fails") and v not in (None, False)}
         if not visible(e):
             row["hidden"] = True
         elif e.get("fails"):

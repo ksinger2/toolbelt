@@ -719,5 +719,16 @@
       ]
     }
   ],
- "seats": {"url": "https://laney.edu/hs/serverless/searchFilterGraphql", "term": "2027 Spring"}
+ "colleges": {
+    "Santa Rosa Junior College": {"kind": "banner", "url": "https://reg-prod.santarosajc.elluciancloud.com:8103/StudentRegistrationSsb/ssb", "term": "202730"},
+    "Chabot College": {"kind": "banner", "url": "https://banssprod.clpccd.cc.ca.us/StudentRegistrationSsb/ssb", "term": "202605"},
+    "Las Positas College": {"kind": "banner", "url": "https://banssprod.clpccd.cc.ca.us/StudentRegistrationSsb/ssb", "term": "202605"},
+    "San Jose City College": {"kind": "colleague", "url": "https://selfservice.sjeccd.edu/Student", "term": "2027SP", "locations": ["SJCC"]},
+    "Cabrillo College": {"kind": "colleague", "url": "https://cabrillo-ss.colleague.elluciancloud.com/Student", "term": "2027SP"},
+    "Diablo Valley College": {"kind": "4cd", "url": "https://s.4cd.edu/ScheduleSearch/search-course.aspx", "term": "2027SP", "button": "ibtnDvc"},
+    "Los Medanos College": {"kind": "4cd", "url": "https://s.4cd.edu/ScheduleSearch/search-course.aspx", "term": "2027SP", "button": "ibtnLmc"},
+    "Foothill College": {"kind": "foothill", "url": "https://www.foothill.edu/schedule/index.html?dept=HORT%7CEnvironmental+Horticulture+%26+Design&Quarter=2027W&availability=all"},
+    "College of Marin": {"kind": "marin", "url": "https://netapps.marin.edu/Apps/Directory/SectionInfo.aspx", "term": "202710"}
+  },
+  "seats": {"url": "https://laney.edu/hs/serverless/searchFilterGraphql", "term": "2027 Spring"}
 }
