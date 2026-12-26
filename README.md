@@ -18,3 +18,10 @@ GitHub runs it every morning (`.github/workflows/daily.yml`) and puts the new ve
 **To add a calendar,** add an entry under `feeds` in `data/sources.json`. Use `tribe` for WordPress
 sites with The Events Calendar, and `ics` for Google Calendar and other iCal links.
 **To add one listing,** copy an entry in `data/listings.json` and give it a new `id`.
+
+## Teach form
+
+Sign-ups go to `supabase/functions/teach`, which saves them in a private Supabase table
+(`teacher_signups`) and emails the site owner through Resend. The public can't read the table.
+The daily run checks that the form works and sends any email that failed earlier.
+The Resend key is stored as the project secret `RESEND_API_KEY`; the owner's address is in `app_settings`.

@@ -75,6 +75,7 @@ label.pick{display:flex;gap:10px;align-items:center;min-height:44px}label.pick i
 #teach{max-width:560px}#teach>p,#teach form>p{color:var(--soft);margin:0 0 8px}
 .field{display:block;margin-top:22px;font-weight:600}fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}.chips label{font-weight:500}
 .field input,.field textarea,.field select{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;font-size:16px;font-weight:400;background:var(--bg);border:1px solid light-dark(#8b9199,#747b82);border-radius:8px}
+.trap{position:absolute;left:-9999px}button:disabled{opacity:.6;cursor:default}
 #err{color:var(--ink);font-weight:600}
 #toast{position:fixed;bottom:80px;left:16px;right:16px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 14px;display:flex;align-items:center;gap:14px;z-index:1100}
 #toast button{text-decoration:underline}
@@ -107,7 +108,9 @@ footer{color:var(--soft);padding-top:36px;font-size:14px}
       <label class="field">Email<input id="temail" type="email" autocomplete="email"></label>
       <label class="field">City<input id="tcity" autocomplete="address-level2"></label>
       <p id="err" role="alert" hidden></p>
-      <button class="btn go" style="margin-top:24px">Sign up to teach</button>
+      <label class="trap" aria-hidden="true">Website<input id="twebsite" tabindex="-1" autocomplete="off"></label>
+      <button class="btn go" id="tgo" style="margin-top:24px">Sign up to teach</button>
+      <p style="margin-top:12px">Your details stay private. We only use them to contact you about teaching.</p>
     </form>
     <div id="tdone" hidden></div>
   </section>

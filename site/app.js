@@ -209,29 +209,46 @@ function drawMine() {
   }).join('');
 }
 
-/* ---- teacher sign-up: a mockup form, kept on this device only ---- */
+/* ---- teacher sign-up: saved privately; this device keeps a copy so people can edit or remove it ---- */
 const LEVEL = {hobby:'Skilled hobbyist', pro:'Working pro', licensed:'Licensed pro', retired:'Retired pro'};
 const HOW = {group:'Teach a workshop', mentor:'Mentor one person', assist:'Help at a build'};
 const boxes = (id, o, type) => $(id).innerHTML = Object.entries(o).map(([k, v]) => `<label><input type="${type}" name="${id}" id="${id}-${k}" value="${k}">${v}</label>`).join('');
 boxes('tskills', SKILLS, 'checkbox'); boxes('tlevel', LEVEL, 'radio'); boxes('thow', HOW, 'checkbox');
 const ticked = id => [...document.querySelectorAll(`[name=${id}]:checked`)].map(x => x.value);
-let teacher = load('teacher', null);
+const TEACH = 'https://khilvufscenbieqzlpqy.supabase.co/functions/v1/teach';
+const LIVE_SITE = 'https://ksinger2.github.io/toolbelt/';
+const canSend = ['ksinger2.github.io', 'localhost'].includes(location.hostname);
+async function send(body) {
+  const r = await fetch(TEACH, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Something went wrong');
+  return j;
+}
+let teacher = load('teacher', null), editing = null;
+if (teacher && !teacher.id) teacher = null; /* saved by the old demo form, never sent */
 function drawTeach() {
   $('tform').hidden = !!teacher; $('tdone').hidden = !teacher; if (!teacher) return;
   const t = teacher, say = (ks, o) => ks.map(k => o[k]).filter(Boolean).join(', ');
-  $('tdone').innerHTML = `<h1 class="big">Thanks, ${esc(t.name)}</h1><p>In the real app, we'd review this and contact you about a place to teach. This is a mockup, so nothing was sent.</p>
+  $('tdone').innerHTML = `<h1 class="big">Thanks, ${esc(t.name)}</h1><p>We got your sign-up. We'll email you when there's a place to teach.</p>
     <dl><dt>Skills</dt><dd>${esc(say(t.skills, SKILLS))}</dd><dt>Level</dt><dd>${esc(say([t.level], LEVEL))}</dd><dt>Help</dt><dd>${esc(say(t.how, HOW))}</dd><dt>City</dt><dd>${esc(t.city)}</dd><dt>Email</dt><dd>${esc(t.email)}</dd></dl>
     <div class="acts"><button class="btn" data-tedit>Edit</button><button class="btn plain" data-tdrop>Remove my details</button></div>`;
 }
-$('tform').addEventListener('submit', ev => {
+$('tform').addEventListener('submit', async ev => {
   ev.preventDefault();
   const t = {skills:ticked('tskills'), level:ticked('tlevel')[0], how:ticked('thow'), name:$('tname').value.trim(), email:$('temail').value.trim(), city:$('tcity').value.trim()};
   const bad = !t.skills.length ? ['Choose at least one skill.', 'tskills-carpentry'] : !t.level ? ['Choose your experience.', 'tlevel-hobby'] : !t.how.length ? ['Choose how you want to help.', 'thow-group'] : !t.name ? ['Enter your name.', 'tname'] : !/^\S+@\S+\.\S+$/.test(t.email) ? ['Enter a full email address, like name@example.com.', 'temail'] : !t.city ? ['Enter your city.', 'tcity'] : null;
   $('err').hidden = !bad; if (bad) { $('err').textContent = bad[0]; $(bad[1]).focus(); return; }
-  teacher = t; save('teacher', t); $('tform').reset(); drawTeach(); scrollTo(0, 0);
+  const go = $('tgo'), fail = m => { $('err').hidden = false; $('err').textContent = m; };
+  if (!canSend) return fail(`This is a preview. Sign up at ${LIVE_SITE}`);
+  go.disabled = true; go.textContent = 'Sending…';
+  try {
+    const {id, token} = await send({...t, id:editing?.id, token:editing?.token, website:$('twebsite').value});
+    teacher = {...t, id, token}; editing = null; save('teacher', teacher); $('tform').reset(); drawTeach(); scrollTo(0, 0);
+  } catch (e) { fail(e.message === 'Too many sign-ups right now' ? 'We\'re getting a lot of sign-ups. Try again in an hour.' : 'Your sign-up wasn\'t sent. Check your connection and try again.'); }
+  finally { go.disabled = false; go.textContent = 'Sign up to teach'; }
 });
 function editTeach() {
-  const t = teacher; teacher = null; drawTeach();
+  const t = editing = teacher; teacher = null; drawTeach();
   for (const [n, ks] of [['tskills', t.skills], ['tlevel', [t.level]], ['thow', t.how]]) ks.forEach(k => { if ($(`${n}-${k}`)) $(`${n}-${k}`).checked = true; });
   $('tname').value = t.name; $('temail').value = t.email; $('tcity').value = t.city;
 }
@@ -269,7 +286,7 @@ document.addEventListener('click', ev => {
   else if (d.mm) { const w = day(myMonth); myMonth = key(new Date(w.getFullYear(), w.getMonth() + +d.mm, 1, 12)); drawMine(); }
   else if (d.goto) $('m-' + d.goto).scrollIntoView({block:'start'});
   else if ('tedit' in d) editTeach();
-  else if ('tdrop' in d) { teacher = null; save('teacher', null); drawTeach(); toast('Your details were removed'); }
+  else if ('tdrop' in d) { b.disabled = true; send({remove:true, id:teacher.id, token:teacher.token}).then(() => { teacher = null; save('teacher', null); drawTeach(); toast('Your details were removed'); }).catch(() => { b.disabled = false; toast('Your details weren\'t removed. Try again.'); }); }
   else if (d.ics) apple(d.ics);
   else if (d.remove) { const old = mine; mine = mine.filter(m => m.id !== d.remove); save('mine', mine); drawMine(); toast('Removed here. Cancel with the organizer too.', () => { mine = old; save('mine', mine); drawMine(); }); }
 });
