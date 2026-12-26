@@ -36,6 +36,7 @@ A skill a teacher typed in is in `teacher_signups.other_skill`.
 
 ## Hosting
 
-GitHub Pages is the current host. The new home is toolbelt.backtoirl.com on Cloudflare: import this
-repository under Workers & Pages and `wrangler.jsonc` sets up the subdomain. Every push then goes
-online by itself. The main backtoirl.com site is separate; don't add it here.
+The site is at https://toolbelt.backtoirl.com, on Cloudflare (Workers & Pages, project `toolbelt`).
+Every push goes online by itself, using `wrangler.jsonc`. The main backtoirl.com site is separate;
+don't add it here. The old GitHub Pages address still gets updates, and `site/moved.js` sends its
+visitors to the new one unless they have a calendar or sign-up saved there.
