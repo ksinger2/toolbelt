@@ -1,4 +1,4 @@
-// All of the site's forms: teachers, organizations and messages.
+// All of the site's forms: teachers, organizations, messages and feedback.
 // Everything is saved in private tables and sent to the owner in one summary a day.
 // Bots are slowed by a small puzzle the browser solves, and each visitor gets 10 tries an hour.
 
@@ -47,6 +47,11 @@ async function checkPuzzle(secret: string, puzzle: string, answer: string, now: 
 /** Turn a form into a clean row, or null when something required is missing. */
 export function readForm(kind: string, b: Record<string, unknown>): { table: string; row: Record<string, unknown> } | null {
   const email = line(b.email, 200).toLowerCase();
+  if (kind === "bug" || kind === "idea") { // email is optional here
+    const body = line(b.body, 1000);
+    if (!body || (email && !isEmail(email))) return null;
+    return { table: "feedback", row: { kind, body, email: email || null, device: kind === "bug" ? line(b.device, 300) || null : null } };
+  }
   if (!isEmail(email)) return null;
   const name = line(b.name, 100), city = line(b.city, 100), skills = picks(b.skills, SKILLS);
   if (kind === "teacher") {
@@ -73,6 +78,7 @@ async function summary(store: Store, mail: Mailer) {
     ["teacher_signups", "teacher", "teachers", (r: any) => `${r.name}, ${r.city}\n  Skills: ${r.skills.join(", ")}\n  ${LEVELS[r.level]}. ${r.how.map((h: string) => HOW[h]).join(", ")}\n  ${r.email}`],
     ["organizations", "organization", "organizations", (r: any) => `${r.org}, ${r.city}\n  ${r.about}\n  ${r.website ?? "No website given"}\n  ${r.name}, ${r.email}`],
     ["messages", "message", "messages", (r: any) => `From ${r.email}\n  ${r.body}`],
+    ["feedback", "bug report or idea", "bug reports and ideas", (r: any) => `${r.kind === "bug" ? "Bug" : "Idea"}: ${r.body}\n  ${r.email ?? "No email given"}${r.device ? `\n  ${r.device}` : ""}`],
   ] as const;
   const found = await Promise.all(kinds.map(async ([table, one, many, show]) => ({ table, one, many, show, ...await store.unsent(table, SHOWN) })));
   const some = found.filter((f) => f.count);

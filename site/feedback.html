@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback: Toolbelt</title>
+<meta name="description" content="Report a bug or suggest something for Toolbelt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="./"><b>Toolbelt</b></a><span>SF Bay Area</span></div></header>
+<main class="wrap text">
+<div id="fdone" role="status"></div>
+<form id="fform" novalidate>
+<h1 class="big">Help improve Toolbelt</h1>
+<fieldset><legend>What would you like to send?</legend><div class="chips">
+<label><input type="radio" name="kind" id="kbug" value="bug" checked>Report a bug</label>
+<label><input type="radio" name="kind" id="kidea" value="idea">Suggest a feature</label>
+</div></fieldset>
+<label class="field"><span id="flabel">What went wrong, and where?</span><textarea id="fbody" rows="5" maxlength="1000"></textarea></label>
+<label class="field">Email (optional, if you'd like a reply)<input id="femail" type="email" autocomplete="email" maxlength="200"></label>
+<label class="trap" aria-hidden="true">Website<input id="fwebsite" tabindex="-1" autocomplete="off"></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn go" style="margin-top:24px">Send bug report</button>
+<p style="margin-top:12px"><span id="fnote">We also save your browser type and screen size to help find the problem.</span> <a href="privacy.html">Privacy</a></p>
+</form>
+</main>
+<script src="forms.js"></script>
+<script>
+const form = $('fform'), kind = () => form.elements.kind.value;
+function show() {
+  const bug = kind() === 'bug';
+  $('flabel').textContent = bug ? 'What went wrong, and where?' : 'What would you like added or changed?';
+  form.querySelector('.go').textContent = bug ? 'Send bug report' : 'Send idea';
+  $('fnote').hidden = !bug;
+}
+form.addEventListener('change', show);
+if (location.hash === '#idea') $('kidea').checked = true;
+show();
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const k = kind(), body = $('fbody').value.trim(), email = $('femail').value.trim();
+  if (!body) return wrong(form, k === 'bug' ? 'Tell us what went wrong.' : 'Tell us your idea.', 'fbody');
+  if (email && !isEmail(email)) return wrong(form, 'Enter a full email address, or leave it blank.', 'femail');
+  const device = k === 'bug' ? `${innerWidth}x${innerHeight}, ${navigator.userAgent}`.slice(0, 300) : '';
+  if (!await submit(form, {kind:k, body, email, device})) return;
+  form.hidden = true;
+  $('fdone').innerHTML = `<h1 class="big">Thanks, we got your ${k === 'bug' ? 'bug report' : 'idea'}</h1><p>It goes straight to the people who run Toolbelt.</p><button class="btn" id="fmore">Send another</button> <p><a href="./">Back to Toolbelt</a></p>`;
+  $('fmore').onclick = () => { $('fdone').innerHTML = ''; $('fbody').value = ''; form.hidden = false; $('fbody').focus(); };
+});
+</script>
+</body>
+</html>

@@ -70,4 +70,4 @@ label.pick{display:flex;gap:10px;align-items:center;min-height:44px}label.pick i
 #toast{position:fixed;bottom:80px;left:16px;right:16px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 14px;display:flex;align-items:center;gap:14px;z-index:1100}
 #toast button{text-decoration:underline}
 footer{color:var(--soft);padding-top:36px;font-size:14px}
-.text{max-width:640px}.text h2{font-size:20px;margin:32px 0 8px}.text ul{padding-left:20px}.text a,header a{color:inherit}header a{text-decoration:none}
+.text{max-width:640px}.text h2{font-size:20px;margin:32px 0 8px}.text ul{padding-left:20px}.text a,header a{color:inherit}header a{text-decoration:none}header .fb{margin-left:auto;min-height:44px;display:flex;align-items:center;color:var(--soft)}@media(min-width:760px){header .fb{margin-left:0}}.text form>p{color:var(--soft)}.text form>.err{color:var(--ink)}

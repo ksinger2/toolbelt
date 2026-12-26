@@ -21,8 +21,9 @@ sites with The Events Calendar, and `ics` for Google Calendar and other iCal lin
 
 ## Forms
 
-Teachers, organizations and messages go to `supabase/functions/teach`, which saves them in private
+Teachers, organizations, messages, bug reports and ideas go to `supabase/functions/teach`, which saves them in private
 Supabase tables. Nobody outside can read them. To approve or decline, change the `status` column.
+Bug reports and ideas are in the `feedback` table: set `status` to planned, done or declined as you go.
 
 - Bots are slowed by a small puzzle the browser solves, and each visitor gets 10 tries an hour.
 - The daily run checks that the forms work and sends one summary email of anything new.

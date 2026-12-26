@@ -5,7 +5,7 @@ import { handle, solved } from "../supabase/functions/teach/handler.ts";
 
 const SITE = "https://site.test", KEY = "secret";
 function fake() {
-  const rows = { teacher_signups: [], organizations: [], messages: [] }, tries = [], state = { sent: false };
+  const rows = { teacher_signups: [], organizations: [], messages: [], feedback: [] }, tries = [], state = { sent: false };
   return { rows, state, store: {
     setting: async (k) => ({ sites: SITE, notify_email: "owner@site.test" })[k] ?? null,
     claimAttempt: async (v, n) => tries.some((t) => t[1] === n) ? "used" : tries.filter((t) => t[0] === v).length >= 10 ? "slow" : (tries.push([v, n]), "ok"),
@@ -49,6 +49,16 @@ test("saves organizations and messages", async () => {
   await send(f, { kind: "org", org: "Shop", name: "Bo", email: "b@x.co", city: "Napa", about: "Classes", site: "javascript:alert(1)" });
   assert.equal(f.rows.organizations[1].website, null);
   assert.equal((await send(f, { kind: "message", email: "b@x.co", body: "Hi" })).status, 200);
+});
+test("saves bugs and ideas, with or without an email", async () => {
+  const f = fake(), sent = [];
+  assert.equal((await send(f, { kind: "bug", body: "Map is blank", device: "Phone" })).status, 200);
+  assert.equal((await send(f, { kind: "idea", body: "Add sewing", email: "B@x.co", device: "Phone" })).status, 200);
+  assert.deepEqual(f.rows.feedback.map((r) => [r.kind, r.body, r.email, r.device]), [["bug", "Map is blank", null, "Phone"], ["idea", "Add sewing", "b@x.co", null]]);
+  for (const bad of [{ kind: "bug", body: " " }, { kind: "idea", body: "Hi", email: "nope" }]) assert.equal((await send(f, bad)).status, 400);
+  await call(f, null, { mail: async (m) => (sent.push(m), true) });
+  assert.equal(sent[0].subject, "Toolbelt: 2 new bug reports and ideas");
+  assert.match(sent[0].text, /Bug: Map is blank\n  No email given\n  Phone/);
 });
 test("refuses missing, reused, forged and old puzzles", async () => {
   const f = fake(), p = await puzzle(f);
