@@ -1,0 +1,722 @@
+{
+  "volunteer": "volunteer|work ?day|tree planting|dig day",
+  "cities": {
+    "East Palo Alto": [
+      37.4688,
+      -122.1411
+    ],
+    "Benicia": [
+      38.0494,
+      -122.1586
+    ],
+    "Fairfield": [
+      38.2494,
+      -122.04
+    ],
+    "Rio Vista": [
+      38.1558,
+      -121.6913
+    ],
+    "Vallejo": [
+      38.1041,
+      -122.2566
+    ],
+    "Vacaville": [
+      38.3566,
+      -121.9877
+    ],
+    "San Francisco": [
+      37.7749,
+      -122.4194
+    ],
+    "Oakland": [
+      37.8044,
+      -122.2712
+    ],
+    "San Jose": [
+      37.3382,
+      -121.8863
+    ],
+    "San Mateo": [
+      37.563,
+      -122.3255
+    ],
+    "Redwood City": [
+      37.4852,
+      -122.2364
+    ],
+    "Menlo Park": [
+      37.453,
+      -122.1817
+    ],
+    "Half Moon Bay": [
+      37.4636,
+      -122.4286
+    ],
+    "Millbrae": [
+      37.5985,
+      -122.3872
+    ],
+    "Daly City": [
+      37.6879,
+      -122.4702
+    ],
+    "South San Francisco": [
+      37.6547,
+      -122.4077
+    ],
+    "Pacifica": [
+      37.6138,
+      -122.4869
+    ],
+    "Antioch": [
+      38.0049,
+      -121.8058
+    ],
+    "Pittsburg": [
+      38.0279,
+      -121.8847
+    ],
+    "Richmond": [
+      37.9358,
+      -122.3477
+    ],
+    "Concord": [
+      37.978,
+      -122.0311
+    ],
+    "Crockett": [
+      38.0525,
+      -122.213
+    ],
+    "Walnut Creek": [
+      37.9101,
+      -122.0652
+    ],
+    "Hayward": [
+      37.6688,
+      -122.0808
+    ],
+    "Fremont": [
+      37.5485,
+      -121.9886
+    ]
+  },
+  "exclude": "dykes with drills|3d print|laser|cnc|sewing|serger|textile|alteration|tailor|clothing|lampwork|bead|microcontroller|fusion|epson|vinyl|board meeting|closed|puzzle|orientation|tour\\b|members only|farmers|market|media blaster|compost|seed swap|open hours|care night|open studio|laser lab",
+  "rules": [
+    {
+      "match": "blacksmith|forge",
+      "skills": [
+        "welding",
+        "tools"
+      ]
+    },
+    {
+      "match": "mig|tig|weld",
+      "skills": [
+        "welding"
+      ]
+    },
+    {
+      "match": "electrical|switches|outlets",
+      "skills": [
+        "electrical",
+        "repair"
+      ]
+    },
+    {
+      "match": "solder|electronics night",
+      "skills": [
+        "electrical",
+        "repair"
+      ]
+    },
+    {
+      "match": "plumb",
+      "skills": [
+        "plumbing"
+      ]
+    },
+    {
+      "match": "drywall",
+      "skills": [
+        "drywall"
+      ]
+    },
+    {
+      "match": "\\btile|tiling",
+      "skills": [
+        "tile"
+      ]
+    },
+    {
+      "match": "concrete|masonry|brick",
+      "skills": [
+        "masonry"
+      ]
+    },
+    {
+      "match": "appliance|fixit|repair caf|repair advice",
+      "skills": [
+        "repair",
+        "electrical"
+      ]
+    },
+    {
+      "match": "home repair",
+      "skills": [
+        "repair",
+        "plumbing",
+        "drywall"
+      ]
+    },
+    {
+      "match": "bike|bicycle",
+      "skills": [
+        "repair",
+        "tools"
+      ]
+    },
+    {
+      "match": "metal lathe|mill\\b|metal shop|metal cutting|machin",
+      "skills": [
+        "tools"
+      ]
+    },
+    {
+      "match": "sheet metal",
+      "skills": [
+        "tools"
+      ]
+    },
+    {
+      "match": "lathe|turning",
+      "skills": [
+        "woodworking",
+        "tools"
+      ]
+    },
+    {
+      "match": "wood|joiner|router|bandsaw|table saw|planer|cabinet|carpent|stool",
+      "skills": [
+        "woodworking",
+        "tools"
+      ]
+    },
+    {
+      "match": "shop tools|tools workshop|shop basics|introduction to tools",
+      "skills": [
+        "tools",
+        "woodworking"
+      ]
+    },
+    {
+      "match": "trail|dig day",
+      "skills": [
+        "landscaping",
+        "tools"
+      ]
+    },
+    {
+      "match": "prun|fruit tree|tree plant|garden|irrigation|landscap|seed start",
+      "skills": [
+        "landscaping"
+      ]
+    }
+  ],
+  "feeds": [
+    {
+      "name": "maker-nexus",
+      "kind": "ics",
+      "url": "https://calendar.google.com/calendar/ical/c_dd13e6622c96fb917233442f8d9b9fc23848858063c36902f15d077b772bbd82%40group.calendar.google.com/public/basic.ics",
+      "base": {
+        "org": "Maker Nexus",
+        "type": "workshop",
+        "venue": "Maker Nexus",
+        "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+        "city": "Sunnyvale",
+        "lat": 37.4043,
+        "lng": -122.0056,
+        "geo": "exact"
+      }
+    },
+    {
+      "name": "ace-makerspace",
+      "kind": "tribe",
+      "url": "https://www.acemakerspace.org/wp-json/tribe/events/v1/events?per_page=50",
+      "base": {
+        "org": "Ace Makerspace",
+        "type": "workshop",
+        "venue": "Ace Makerspace",
+        "address": "6050 Lowell St., Ste. 214, Oakland, CA 94608",
+        "city": "Oakland",
+        "lat": 37.8433,
+        "lng": -122.2872,
+        "geo": "exact"
+      }
+    },
+    {
+      "name": "sustainable-solano",
+      "kind": "tribe",
+      "url": "https://sustainablesolano.org/wp-json/tribe/events/v1/events?per_page=50",
+      "base": {
+        "org": "Sustainable Solano",
+        "type": "workshop",
+        "city": "Fairfield",
+        "lat": 38.2494,
+        "lng": -122.04,
+        "geo": "city"
+      }
+    },
+    {
+      "name": "fresh-approach",
+      "kind": "tribe",
+      "url": "https://freshapproach.org/wp-json/tribe/events/v1/events?per_page=50&search=garden",
+      "base": {
+        "org": "Fresh Approach",
+        "type": "workshop",
+        "city": "East Palo Alto",
+        "lat": 37.4688,
+        "lng": -122.1411,
+        "geo": "city"
+      }
+    },
+    {
+      "name": "bike-trails-council",
+      "kind": "ics",
+      "url": "https://btceb.org/events/?ical=1",
+      "base": {
+        "org": "Bicycle Trails Council of the East Bay",
+        "type": "volunteer",
+        "city": "Oakland",
+        "lat": 37.8044,
+        "lng": -122.2712,
+        "geo": "city"
+      }
+    },
+    {
+      "name": "smc-sustainability",
+      "kind": "ics",
+      "url": "https://smcsustainability.org/events/?ical=1",
+      "base": {
+        "org": "San Mateo County Sustainability",
+        "type": "workshop",
+        "city": "San Mateo County",
+        "lat": 37.563,
+        "lng": -122.3255,
+        "geo": "city"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "match": "Western Railway",
+      "photos": [
+        "wrm"
+      ]
+    },
+    {
+      "match": "Niles.*train car|train car.*Niles",
+      "photos": [
+        "niles2"
+      ]
+    },
+    {
+      "match": "Steam locomotive",
+      "photos": [
+        "niles1"
+      ]
+    },
+    {
+      "match": "Railway electrical",
+      "photos": [
+        "niles4"
+      ]
+    },
+    {
+      "match": "track building",
+      "photos": [
+        "niles3"
+      ]
+    },
+    {
+      "match": "Hornet",
+      "photos": [
+        "hornet"
+      ]
+    },
+    {
+      "match": "Hiller",
+      "photos": [
+        "hiller"
+      ]
+    },
+    {
+      "match": "Red Oak",
+      "photos": [
+        "redoak"
+      ]
+    },
+    {
+      "match": "Jeremiah",
+      "photos": [
+        "obrien"
+      ]
+    },
+    {
+      "match": "Oakland Aviation",
+      "photos": [
+        "oakair"
+      ]
+    },
+    {
+      "match": "Potomac",
+      "photos": [
+        "drill1"
+      ]
+    },
+    {
+      "match": "Sutro",
+      "photos": [
+        "sutro"
+      ]
+    },
+    {
+      "match": "Mt\\. Tam",
+      "photos": [
+        "tam"
+      ]
+    },
+    {
+      "match": "Mount Diablo",
+      "photos": [
+        "diablo"
+      ]
+    },
+    {
+      "match": "set build",
+      "photos": [
+        "set1",
+        "set2",
+        "set3"
+      ]
+    },
+    {
+      "match": "ReStore",
+      "photos": [
+        "restore"
+      ]
+    },
+    {
+      "match": "blacksmith|forge",
+      "photos": [
+        "smith"
+      ]
+    },
+    {
+      "match": "sharpening|knife",
+      "photos": [
+        "tools3"
+      ]
+    },
+    {
+      "match": "solder|electronics|hacknight",
+      "photos": [
+        "solder1",
+        "solder2"
+      ]
+    },
+    {
+      "match": "Repair Caf|fixit|appliance",
+      "photos": [
+        "cafe1",
+        "cafe2",
+        "cafe3",
+        "cafe4",
+        "cafe5",
+        "cafe6"
+      ]
+    },
+    {
+      "match": "bike|bicycle shop|gears",
+      "photos": [
+        "bike1",
+        "bike2",
+        "bike3",
+        "bike4"
+      ]
+    },
+    {
+      "match": "trail",
+      "photos": [
+        "trail1",
+        "trail3",
+        "trail2"
+      ]
+    },
+    {
+      "match": "rose|gardening|garden|landscape lighting|seed|guild",
+      "photos": [
+        "garden1",
+        "garden2",
+        "garden3",
+        "garden4"
+      ]
+    },
+    {
+      "match": "tree planting|forest stewards",
+      "photos": [
+        "tree1",
+        "tree2",
+        "tree3"
+      ]
+    },
+    {
+      "match": "prun|tree care|orchard",
+      "photos": [
+        "orchard1",
+        "orchard2",
+        "trail2"
+      ]
+    },
+    {
+      "match": "nursery|greenhouse",
+      "photos": [
+        "green"
+      ]
+    },
+    {
+      "match": "sprinkler",
+      "photos": [
+        "sprink"
+      ]
+    },
+    {
+      "match": "irrigation",
+      "photos": [
+        "drip",
+        "irrig"
+      ]
+    },
+    {
+      "match": "landscap",
+      "photos": [
+        "garden2",
+        "garden1",
+        "tree3"
+      ]
+    },
+    {
+      "match": "forklift",
+      "photos": [
+        "fork"
+      ]
+    },
+    {
+      "match": "gasoline engine",
+      "photos": [
+        "auto2"
+      ]
+    },
+    {
+      "match": "auto|collision|car care",
+      "photos": [
+        "auto1",
+        "auto2",
+        "auto3"
+      ]
+    },
+    {
+      "match": "weld|mig\\b|tig\\b",
+      "photos": [
+        "weld1",
+        "weld2",
+        "weld3",
+        "weld4",
+        "weld5",
+        "weld6",
+        "weld7"
+      ]
+    },
+    {
+      "match": "metal lathe|machin|mill\\b",
+      "photos": [
+        "mlathe1",
+        "mlathe2",
+        "drill1"
+      ]
+    },
+    {
+      "match": "sheet metal",
+      "photos": [
+        "sheet"
+      ]
+    },
+    {
+      "match": "metal shop|metal cutting",
+      "photos": [
+        "drill1",
+        "drill3",
+        "drill2"
+      ]
+    },
+    {
+      "match": "plumb",
+      "photos": [
+        "plumb1",
+        "plumb2",
+        "plumb3"
+      ]
+    },
+    {
+      "match": "hvac|air condition",
+      "photos": [
+        "hvac1",
+        "hvac2"
+      ]
+    },
+    {
+      "match": "electric|wiring|switches",
+      "photos": [
+        "elec1",
+        "elec2",
+        "elec3"
+      ]
+    },
+    {
+      "match": "concrete|masonry|brick",
+      "photos": [
+        "concrete"
+      ]
+    },
+    {
+      "match": "roof",
+      "photos": [
+        "roof1",
+        "roof2"
+      ]
+    },
+    {
+      "match": "drill press|bandsaw",
+      "photos": [
+        "band",
+        "drill2"
+      ]
+    },
+    {
+      "match": "lathe|turning|pen\\b",
+      "photos": [
+        "lathe1",
+        "lathe2",
+        "lathe3",
+        "lathe4"
+      ]
+    },
+    {
+      "match": "router|joinery|frames",
+      "photos": [
+        "saw1",
+        "saw2",
+        "wood2",
+        "wood1"
+      ]
+    },
+    {
+      "match": "table saw|saws|planer|woodshop i",
+      "photos": [
+        "saw4",
+        "saw3",
+        "saw2",
+        "saw1"
+      ]
+    },
+    {
+      "match": "rebuilding",
+      "photos": [
+        "siding",
+        "build4"
+      ]
+    },
+    {
+      "match": "playhouse",
+      "photos": [
+        "miter"
+      ]
+    },
+    {
+      "match": "home repair",
+      "photos": [
+        "siding"
+      ]
+    },
+    {
+      "match": "finish",
+      "photos": [
+        "wood7",
+        "wood4"
+      ]
+    },
+    {
+      "match": "framing",
+      "photos": [
+        "build1",
+        "build5"
+      ]
+    },
+    {
+      "match": "equipment",
+      "photos": [
+        "fork"
+      ]
+    },
+    {
+      "match": "tools|stepstool|key rack|side table|safety",
+      "photos": [
+        "tools1",
+        "tools2",
+        "tools3",
+        "drill2",
+        "miter"
+      ]
+    },
+    {
+      "match": "wood|cabinet|cutting board|table|chest|stool|box",
+      "photos": [
+        "wood1",
+        "wood2",
+        "wood3",
+        "wood4",
+        "wood5",
+        "wood6",
+        "wood7"
+      ]
+    },
+    {
+      "match": "women|pre-apprentice|trades|apprentice",
+      "photos": [
+        "trainee",
+        "build3",
+        "build6",
+        "miter"
+      ]
+    },
+    {
+      "match": "home|build|construction|carpentry",
+      "photos": [
+        "build2",
+        "build1",
+        "build3",
+        "build4",
+        "build5",
+        "build6"
+      ]
+    },
+    {
+      "match": ".",
+      "photos": [
+        "tools2",
+        "tools1"
+      ]
+    }
+  ]
+}
