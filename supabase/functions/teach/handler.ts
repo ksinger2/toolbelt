@@ -18,6 +18,7 @@ export type Mailer = ((mail: { to: string; subject: string; text: string }) => P
 const SKILLS = ["carpentry", "woodworking", "electrical", "plumbing", "hvac", "drywall", "painting", "tile", "roofing", "masonry", "welding", "auto", "repair", "landscaping", "tools"];
 const LEVELS: Record<string, string> = { hobby: "Skilled hobbyist", pro: "Working pro", licensed: "Licensed pro", retired: "Retired pro" };
 const HOW: Record<string, string> = { group: "Teach a workshop", mentor: "Mentor one person", assist: "Help at a build" };
+const ASKS: Record<string, string> = { bug: "Bug", idea: "Idea", location: "New location", skill: "New skill" };
 const BITS = 14; // puzzle size: well under a second on a phone
 const PUZZLE_LIFE = 15 * 60_000;
 const SHOWN = 40; // entries of each kind listed in one summary
@@ -47,7 +48,7 @@ async function checkPuzzle(secret: string, puzzle: string, answer: string, now: 
 /** Turn a form into a clean row, or null when something required is missing. */
 export function readForm(kind: string, b: Record<string, unknown>): { table: string; row: Record<string, unknown> } | null {
   const email = line(b.email, 200).toLowerCase();
-  if (kind === "bug" || kind === "idea") { // email is optional here
+  if (Object.hasOwn(ASKS, kind)) { // email is optional here
     const body = line(b.body, 1000);
     if (!body || (email && !isEmail(email))) return null;
     return { table: "feedback", row: { kind, body, email: email || null, device: kind === "bug" ? line(b.device, 300) || null : null } };
@@ -55,9 +56,9 @@ export function readForm(kind: string, b: Record<string, unknown>): { table: str
   if (!isEmail(email)) return null;
   const name = line(b.name, 100), city = line(b.city, 100), skills = picks(b.skills, SKILLS);
   if (kind === "teacher") {
-    const how = picks(b.how, Object.keys(HOW)), level = String(b.level);
-    if (!name || !city || !skills.length || !how.length || !Object.hasOwn(LEVELS, level)) return null;
-    return { table: "teacher_signups", row: { name, email, city, skills, level, how } };
+    const how = picks(b.how, Object.keys(HOW)), level = String(b.level), other = line(b.other, 100);
+    if (!name || !city || !(skills.length || other) || !how.length || !Object.hasOwn(LEVELS, level)) return null;
+    return { table: "teacher_signups", row: { name, email, city, skills, other_skill: other || null, level, how } };
   }
   if (kind === "org") {
     const org = line(b.org, 150), about = line(b.about, 1000), site = line(b.site, 300);
@@ -75,10 +76,10 @@ async function summary(store: Store, mail: Mailer) {
   const to = await store.setting("notify_email");
   if (!mail || !to) return "email not set up";
   const kinds = [
-    ["teacher_signups", "teacher", "teachers", (r: any) => `${r.name}, ${r.city}\n  Skills: ${r.skills.join(", ")}\n  ${LEVELS[r.level]}. ${r.how.map((h: string) => HOW[h]).join(", ")}\n  ${r.email}`],
+    ["teacher_signups", "teacher", "teachers", (r: any) => `${r.name}, ${r.city}\n  Skills: ${[...r.skills, ...(r.other_skill ? [`${r.other_skill} (not on the site yet)`] : [])].join(", ")}\n  ${LEVELS[r.level]}. ${r.how.map((h: string) => HOW[h]).join(", ")}\n  ${r.email}`],
     ["organizations", "organization", "organizations", (r: any) => `${r.org}, ${r.city}\n  ${r.about}\n  ${r.website ?? "No website given"}\n  ${r.name}, ${r.email}`],
     ["messages", "message", "messages", (r: any) => `From ${r.email}\n  ${r.body}`],
-    ["feedback", "bug report or idea", "bug reports and ideas", (r: any) => `${r.kind === "bug" ? "Bug" : "Idea"}: ${r.body}\n  ${r.email ?? "No email given"}${r.device ? `\n  ${r.device}` : ""}`],
+    ["feedback", "bug report or request", "bug reports and requests", (r: any) => `${ASKS[r.kind]}: ${r.body}\n  ${r.email ?? "No email given"}${r.device ? `\n  ${r.device}` : ""}`],
   ] as const;
   const found = await Promise.all(kinds.map(async ([table, one, many, show]) => ({ table, one, many, show, ...await store.unsent(table, SHOWN) })));
   const some = found.filter((f) => f.count);

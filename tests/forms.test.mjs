@@ -57,8 +57,17 @@ test("saves bugs and ideas, with or without an email", async () => {
   assert.deepEqual(f.rows.feedback.map((r) => [r.kind, r.body, r.email, r.device]), [["bug", "Map is blank", null, "Phone"], ["idea", "Add sewing", "b@x.co", null]]);
   for (const bad of [{ kind: "bug", body: " " }, { kind: "idea", body: "Hi", email: "nope" }]) assert.equal((await send(f, bad)).status, 400);
   await call(f, null, { mail: async (m) => (sent.push(m), true) });
-  assert.equal(sent[0].subject, "Toolbelt: 2 new bug reports and ideas");
+  assert.equal(sent[0].subject, "Toolbelt: 2 new bug reports and requests");
   assert.match(sent[0].text, /Bug: Map is blank\n  No email given\n  Phone/);
+});
+test("takes location and skill requests, and a teacher's own skill", async () => {
+  const f = fake(), sent = [];
+  for (const [kind, body] of [["location", "Sacramento"], ["skill", "Upholstery"]]) assert.equal((await send(f, { kind, body })).status, 200);
+  assert.equal((await send(f, { ...teacher, skills: [], other: " Upholstery " })).status, 200);
+  assert.deepEqual([f.rows.teacher_signups[0].skills, f.rows.teacher_signups[0].other_skill], [[], "Upholstery"]);
+  assert.equal((await send(f, { ...teacher, skills: [], other: " " })).status, 400);
+  await call(f, null, { mail: async (m) => (sent.push(m), true) });
+  for (const t of [/New location: Sacramento/, /New skill: Upholstery/, /Skills: Upholstery \(not on the site yet\)/]) assert.match(sent[0].text, t);
 });
 test("refuses missing, reused, forged and old puzzles", async () => {
   const f = fake(), p = await puzzle(f);

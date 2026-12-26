@@ -64,7 +64,7 @@ const shown = () => LIVE.filter(e => {
   const t = Object.keys(KIND).filter(k => filters.has(k));
   return (!skills.size || e.skills.some(s => skills.has(s))) && (!t.length || t.includes(e.type)) && (!filters.has('free') || isFree(e)) && (!filters.has('beginner') || e.beginner) && (!(filters.has('weekend') || filters.has('evening')) || fits(e).length);
 });
-const none = '<div class="empty"><h2>Nothing matches yet</h2><p>Turn off a filter or choose more skills.</p><button class="ghost" data-clear>Clear all</button></div>';
+const none = '<div class="empty"><h2>Nothing matches yet</h2><p>Turn off a filter or choose more skills.</p><button class="ghost" data-clear>Clear all</button><p><a href="feedback.html#location">Request a location</a> or <a href="feedback.html#skill">request a skill</a></p></div>';
 
 /* ---- views ---- */
 const GROUPS = {'Build':['carpentry','woodworking'], 'Home systems':['electrical','plumbing','hvac'], 'Walls and finishes':['drywall','painting','tile'], 'Exterior':['roofing','masonry','landscaping'], 'Mechanical':['welding','auto'], 'Getting started':['repair','tools']};
@@ -80,7 +80,7 @@ function choose(which) {
   const isS = which === 'skills', groups = isS ? GROUPS : FGROUPS, set = isS ? skills : filters, names = isS ? SKILLS : FILTERS, n = shown().length;
   const has = k => !isS || LIVE.some(e => e.skills.includes(k));
   $('sheet').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="sheet"><h2 id="dt">${isS ? 'Skills' : 'Filters'}</h2>${Object.entries(groups).map(([g, ks]) => ks.some(has) ? `<h3>${g}</h3><div class="chips">${ks.filter(has).map(k => `<button data-${isS ? 'skill' : 'filter'}="${k}" aria-pressed="${set.has(k)}">${names[k]}</button>`).join('')}</div>` : '').join('')}
-    <button class="btn go" data-close style="margin-top:28px">Show ${n}</button><button class="btn" data-wipe>Clear</button></div>`;
+    <button class="btn go" data-close style="margin-top:28px">Show ${n}</button><button class="btn" data-wipe>Clear</button><p class="req">${isS ? 'Don\'t see your skill? <a href="feedback.html#skill">Request it</a>' : 'Not in the Bay Area? <a href="feedback.html#location">Request your area</a>'}</p></div>`;
   if (!$('sheet').open) $('sheet').showModal();
 }
 function calendar(list) {
@@ -239,13 +239,13 @@ function drawTeach() {
   $('tform').hidden = side !== 'teacher' || !!teacher; $('tdone').hidden = side !== 'teacher' || !teacher; if (!teacher) return;
   const t = teacher, say = (ks, o) => ks.map(k => o[k]).filter(Boolean).join(', ');
   $('tdone').innerHTML = `<h1 class="big">Thanks, ${esc(t.name)}</h1><p>We got your sign-up. We'll email you when there's a place to teach.</p>
-    <dl><dt>Skills</dt><dd>${esc(say(t.skills, SKILLS))}</dd><dt>Level</dt><dd>${esc(say([t.level], LEVEL))}</dd><dt>Help</dt><dd>${esc(say(t.how, HOW))}</dd><dt>City</dt><dd>${esc(t.city)}</dd><dt>Email</dt><dd>${esc(t.email)}</dd></dl>
+    <dl><dt>Skills</dt><dd>${esc([say(t.skills, SKILLS), t.other].filter(Boolean).join(', '))}</dd><dt>Level</dt><dd>${esc(say([t.level], LEVEL))}</dd><dt>Help</dt><dd>${esc(say(t.how, HOW))}</dd><dt>City</dt><dd>${esc(t.city)}</dd><dt>Email</dt><dd>${esc(t.email)}</dd></dl>
     <div class="acts"><button class="btn" data-tedit>Edit</button><button class="btn plain" data-tdrop>Remove my details</button></div>`;
 }
 $('tform').addEventListener('submit', async ev => {
   ev.preventDefault();
-  const t = {skills:ticked('tskills'), level:ticked('tlevel')[0], how:ticked('thow'), name:$('tname').value.trim(), email:$('temail').value.trim(), city:$('tcity').value.trim()};
-  const bad = !t.skills.length ? ['Choose at least one skill.', 'tskills-carpentry'] : !t.level ? ['Choose your experience.', 'tlevel-hobby'] : !t.how.length ? ['Choose how you want to help.', 'thow-group'] : !t.name ? ['Enter your name.', 'tname'] : !isEmail(t.email) ? ['Enter a full email address, like name@example.com.', 'temail'] : !t.city ? ['Enter your city.', 'tcity'] : null;
+  const t = {skills:ticked('tskills'), other:$('tother').value.trim(), level:ticked('tlevel')[0], how:ticked('thow'), name:$('tname').value.trim(), email:$('temail').value.trim(), city:$('tcity').value.trim()};
+  const bad = !t.skills.length && !t.other ? ['Choose a skill, or type your own.', 'tskills-carpentry'] : !t.level ? ['Choose your experience.', 'tlevel-hobby'] : !t.how.length ? ['Choose how you want to help.', 'thow-group'] : !t.name ? ['Enter your name.', 'tname'] : !isEmail(t.email) ? ['Enter a full email address, like name@example.com.', 'temail'] : !t.city ? ['Enter your city.', 'tcity'] : null;
   if (bad) return wrong($('tform'), ...bad);
   const got = await submit($('tform'), {kind:'teacher', ...t, id:editing?.id, token:editing?.token});
   if (!got) return;
@@ -262,7 +262,7 @@ $('oform').addEventListener('submit', async ev => {
 function editTeach() {
   const t = editing = teacher; teacher = null; drawTeach();
   for (const [n, ks] of [['tskills', t.skills], ['tlevel', [t.level]], ['thow', t.how]]) ks.forEach(k => { if ($(`${n}-${k}`)) $(`${n}-${k}`).checked = true; });
-  $('tname').value = t.name; $('temail').value = t.email; $('tcity').value = t.city;
+  $('tother').value = t.other ?? ''; $('tname').value = t.name; $('temail').value = t.email; $('tcity').value = t.city;
 }
 
 /* ---- wiring ---- */

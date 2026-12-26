@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><b>Toolbelt</b><span>SF Bay Area</span><a class="fb" href="feedback.html">Feedback</a></div></header>
+<header><div class="wrap"><b>Toolbelt</b><a class="area" href="feedback.html#location" title="Request another location">SF Bay Area</a><a class="fb" href="feedback.html">Feedback</a></div></header>
 <main class="wrap">
   <section id="explore">
     <div class="tabs" role="tablist" aria-label="View">
@@ -29,6 +29,7 @@
       <h1 class="big">Teach what you know</h1>
       <p>Volunteer to teach beginners at a local shop or community space, never in a private home. You must be 18 or older.</p>
       <fieldset><legend>What can you teach?</legend><div class="chips" id="tskills"></div></fieldset>
+      <label class="field">Something else? (optional)<input id="tother" maxlength="100" placeholder="Like upholstery or glass work"></label>
       <fieldset><legend>Your experience</legend><div class="chips" id="tlevel"></div></fieldset>
       <fieldset><legend>How would you like to help?</legend><div class="chips" id="thow"></div></fieldset>
       <label class="field">Name<input id="tname" autocomplete="name"></label>
@@ -57,7 +58,7 @@
     </form>
     <div id="odone" hidden><h1 class="big">Thanks, we got it</h1><p>We review every organization before listing it, and we'll email you about yours.</p><button class="btn" data-omore>Add another</button></div>
   </section>
-  <footer>Listings come from each organizer's website, updated <span id="asof">December 25, 2026</span>. Confirm there before you go. Toolbelt isn't affiliated with these organizations. Photos show the type of activity, not the event itself.<nav class="foot"><a href="#organizations">List your organization</a><a href="feedback.html">Report a bug or share an idea</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact us</a></nav><details><summary>Photo credits</summary><ul id="credits"></ul></details></footer>
+  <footer>Listings come from each organizer's website, updated <span id="asof">December 25, 2026</span>. Confirm there before you go. Toolbelt isn't affiliated with these organizations. Photos show the type of activity, not the event itself.<nav class="foot"><a href="#organizations">List your organization</a><a href="feedback.html#location">Request a location</a><a href="feedback.html#skill">Request a skill</a><a href="feedback.html">Report a bug or share an idea</a><a href="privacy.html">Privacy</a><a href="privacy.html#contact">Contact us</a></nav><details><summary>Photo credits</summary><ul id="credits"></ul></details></footer>
 </main>
 <nav class="main" aria-label="Main"><button data-page="explore">Explore</button><button data-page="mine" id="mineBtn">My calendar</button><button data-page="teach">Teach</button></nav>
 <dialog id="sheet" aria-labelledby="dt"></dialog>

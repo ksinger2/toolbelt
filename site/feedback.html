@@ -17,6 +17,8 @@
 <fieldset><legend>What would you like to send?</legend><div class="chips">
 <label><input type="radio" name="kind" id="kbug" value="bug" checked>Report a bug</label>
 <label><input type="radio" name="kind" id="kidea" value="idea">Suggest a feature</label>
+<label><input type="radio" name="kind" id="klocation" value="location">Request a location</label>
+<label><input type="radio" name="kind" id="kskill" value="skill">Request a skill</label>
 </div></fieldset>
 <label class="field"><span id="flabel">What went wrong, and where?</span><textarea id="fbody" rows="5" maxlength="1000"></textarea></label>
 <label class="field">Email (optional, if you'd like a reply)<input id="femail" type="email" autocomplete="email" maxlength="200"></label>
@@ -28,25 +30,30 @@
 </main>
 <script src="forms.js"></script>
 <script>
+const ASK = {
+  bug: ['What went wrong, and where?', 'Send bug report', 'Tell us what went wrong.', 'bug report'],
+  idea: ['What would you like added or changed?', 'Send idea', 'Tell us your idea.', 'idea'],
+  location: ['Which city or area should we add?', 'Send request', 'Enter a city or area.', 'request'],
+  skill: ['Which skill should we add?', 'Send request', 'Enter a skill.', 'request'],
+};
 const form = $('fform'), kind = () => form.elements.kind.value;
 function show() {
-  const bug = kind() === 'bug';
-  $('flabel').textContent = bug ? 'What went wrong, and where?' : 'What would you like added or changed?';
-  form.querySelector('.go').textContent = bug ? 'Send bug report' : 'Send idea';
-  $('fnote').hidden = !bug;
+  [$('flabel').textContent, form.querySelector('.go').textContent] = ASK[kind()];
+  $('fbody').rows = kind() === 'location' || kind() === 'skill' ? 2 : 5;
+  $('fnote').hidden = kind() !== 'bug';
 }
 form.addEventListener('change', show);
-if (location.hash === '#idea') $('kidea').checked = true;
-show();
+const fromHash = () => { const k = location.hash.slice(1); if (Object.hasOwn(ASK, k)) $('k' + k).checked = true; show(); };
+addEventListener('hashchange', fromHash); fromHash();
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const k = kind(), body = $('fbody').value.trim(), email = $('femail').value.trim();
-  if (!body) return wrong(form, k === 'bug' ? 'Tell us what went wrong.' : 'Tell us your idea.', 'fbody');
+  if (!body) return wrong(form, ASK[k][2], 'fbody');
   if (email && !isEmail(email)) return wrong(form, 'Enter a full email address, or leave it blank.', 'femail');
   const device = k === 'bug' ? `${innerWidth}x${innerHeight}, ${navigator.userAgent}`.slice(0, 300) : '';
   if (!await submit(form, {kind:k, body, email, device})) return;
   form.hidden = true;
-  $('fdone').innerHTML = `<h1 class="big">Thanks, we got your ${k === 'bug' ? 'bug report' : 'idea'}</h1><p>It goes straight to the people who run Toolbelt.</p><button class="btn" id="fmore">Send another</button> <p><a href="./">Back to Toolbelt</a></p>`;
+  $('fdone').innerHTML = `<h1 class="big">Thanks, we got your ${ASK[k][3]}</h1><p>It goes straight to the people who run Toolbelt.</p><button class="btn" id="fmore">Send another</button> <p><a href="./">Back to Toolbelt</a></p>`;
   $('fmore').onclick = () => { $('fdone').innerHTML = ''; $('fbody').value = ''; form.hidden = false; $('fbody').focus(); };
 });
 </script>
