@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy: Toolbelt</title>
+<meta name="description" content="What Toolbelt saves, why, and how to have it removed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a href="./"><b>Toolbelt</b></a><span>SF Bay Area</span></div></header>
+<main class="wrap text">
+<h1 class="big">Privacy</h1>
+<p>You can browse Toolbelt without an account. We don't run ads or tracking, and we don't sell anyone's details.</p>
+<h2>If you browse</h2>
+<ul>
+<li>Your skills, filters and My calendar are saved only on your own device. We can't see them. Clearing your browser's data erases them.</li>
+<li>Your browser gets fonts from Google, map code from Cloudflare, and the site itself from our web host. Like any website, they can see your internet address when it loads.</li>
+<li>Sign-up buttons take you to the organizer's own site, which has its own privacy rules.</li>
+</ul>
+<h2>If you send us a form</h2>
+<ul>
+<li>We save what you type, such as your name, email, city and skills. We use it to contact you about teaching, listing your organization, or your message.</li>
+<li>Only the people who run Toolbelt can see it. We don't publish it or pass it to an organization without asking you first.</li>
+<li>It's stored with Supabase in the United States. Resend delivers our emails.</li>
+<li>To stop spam, we keep a scrambled code made from your internet address for about a day or two.</li>
+</ul>
+<h2>Removing your details</h2>
+<p>Teachers can use "Remove my details" on the Teach page, on the device they signed up with. That deletes them from our list right away. Anyone can also ask us below. Copies in emails we've already received are deleted when we handle your request. Otherwise we keep your details until you ask us to remove them.</p>
+<h2>Children</h2>
+<p>You must be 18 or older to send us a teacher or organization form. If you think a child has sent us their details, tell us and we'll delete them.</p>
+<h2 id="contact">Contact us</h2>
+<form id="mform" novalidate>
+<label class="field" style="margin-top:12px">Email<input id="memail" type="email" autocomplete="email" maxlength="200"></label>
+<label class="field">Message<textarea id="mbody" rows="4" maxlength="1000"></textarea></label>
+<label class="trap" aria-hidden="true">Website<input id="mwebsite" tabindex="-1" autocomplete="off"></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn go" style="margin-top:24px">Send message</button>
+</form>
+<p id="mdone" role="status" hidden><b>Thanks, we got your message.</b> We'll reply by email.</p>
+<footer>Last updated December 25, 2026.</footer>
+</main>
+<script src="forms.js"></script>
+<script>
+$('mform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('memail').value.trim(), body = $('mbody').value.trim();
+  if (!isEmail(email)) return wrong($('mform'), 'Enter a full email address, like name@example.com.', 'memail');
+  if (!body) return wrong($('mform'), 'Write a message.', 'mbody');
+  if (await submit($('mform'), {kind:'message', email, body})) { $('mform').hidden = true; $('mdone').hidden = false; }
+});
+</script>
+</body>
+</html>

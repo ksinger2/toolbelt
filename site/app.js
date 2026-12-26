@@ -30,7 +30,9 @@ const LIVE = EVENTS.filter(e => !e.hidden && open(e)).sort((a, b) => (ahead(a)[0
 /* ---- state, remembered on this device ---- */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('toolbelt.' + k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem('toolbelt.' + k, JSON.stringify(v)); } catch {} };
-let mine = load('mine', []).filter(m => byId[m.id]);
+const copyOf = (e, start) => ({id:e.id, title:e.title, org:e.org, type:e.type, choose:e.choose, recurrence:e.recurrence, city:e.city, venue:e.venue, address:e.address, geo:e.geo, url:e.sessions.find(s => s.start === start)?.url || e.url, skills:e.skills, desc:e.desc, bring:e.bring, photo:e.photo, sessions:e.type === 'volunteer' || e.choose ? e.sessions.filter(s => s.start === start) : e.sessions});
+let mine = load('mine', []).filter(m => byId[m.id] || m.copy);
+for (const m of mine) { m.copy ??= copyOf(byId[m.id], m.start); byId[m.id] ??= {...m.copy, gone:true}; }
 let skills = new Set(load('skills', []));
 let filters = new Set(load('filters', []));
 let view = load('view', 'list');
@@ -39,7 +41,7 @@ let week = TODAY, picked = null, month = false, asking = null;
 $('asof').textContent = day(UPDATED).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
 /* ---- photos: openly licensed pictures of the activity, credited in the sheet and footer ---- */
 const photo = e => PHOTOS[e.photo];
-const art = e => { const p = photo(e); return `<span class="art">${p ? `<img src="${p.src || 'photos/' + p.f}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : ''}</span>`; };
+const art = (e, big) => { const p = photo(e); return `<span class="art">${p ? `<img src="${p.src || (big ? 'photos/' : 'photos/s/') + p.f}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : ''}</span>`; };
 const credit = p => `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by || 'Wikimedia Commons')}</a>, ${esc(p.lic)}`;
 $('credits').innerHTML = Object.values(PHOTOS).map(p => `<li>${esc(p.alt)}: ${credit(p)}</li>`).join('');
 /* college links that open a course search rather than one course */
@@ -104,7 +106,9 @@ function calendar(list) {
     + (show.length ? '' : `<div class="empty"><h2>Nothing ${picked ? 'on this day' : month ? 'this month' : 'this week'}</h2>${next ? `<p>The next one is ${nice(next)}.</p><button class="ghost" data-jump="${next}">Go to ${nice(next)}</button>` : ''}</div>`)
     + (any.length ? `<h2 class="day">Anytime</h2><p class="meta">No set date. Arrange it with the organizer.</p>${any.map(e => row(e)).join('')}` : '');
 }
-let map, pins, place = null;
+let map, pins, place = null, mapFiles;
+const file = (tag, o) => new Promise((ok, no) => document.head.append(Object.assign(document.createElement(tag), o, {onload:ok, onerror:no})));
+const getMap = () => mapFiles ??= Promise.all([file('link', {rel:'stylesheet', href:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'}), file('script', {src:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'}), file('script', {src:'land.js'})]).then(() => true, () => { mapFiles = null; return false; });
 function drawMap(list) {
   if (!window.L) { $('map').innerHTML = '<p class="empty">The map could not load. Use the list instead.</p>'; return; }
   if (!map) {
@@ -126,15 +130,17 @@ function drawMap(list) {
   $('place').innerHTML = place ? `<h2 class="day">${esc(at[place][0].venue || at[place][0].city)}</h2>${at[place].map(e => row(e)).join('')}` : list.length ? '<p class="meta">Tap a pin to see what\'s there. Hollow pins are approximate.</p>' : none;
   return Object.keys(at).map(k => k.split(',').map(Number));
 }
-let fitted = false;
+let fitted = false, upTo = 40, lastKey = '';
 function draw() {
   chips(); mineCount();
-  const list = shown();
+  const list = shown(), k = [...skills, ...filters].join();
+  if (k !== lastKey) { lastKey = k; upTo = 40; }
   $('count').textContent = `${list.length} ${list.length === 1 ? 'result' : 'results'}`;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
   $('mapbox').hidden = view !== 'map'; $('view').hidden = view === 'map';
-  if (view === 'map') { const pts = drawMap(list); if (map) { map.invalidateSize(); if (!fitted && pts?.length) { map.fitBounds(pts, {padding:[36, 36]}); fitted = true; } } }
-  else $('view').innerHTML = view === 'calendar' ? calendar(list) : list.length ? `<div class="list">${list.map(e => row(e)).join('')}</div>` : none;
+  if (view === 'map' && !window.L) { $('place').innerHTML = '<p class="meta">Loading the map…</p>'; getMap().then(ok => { if (view !== 'map') return; if (ok) draw(); else $('place').innerHTML = '<p>The map could not load. Use the list instead.</p>'; }); }
+  else if (view === 'map') { const pts = drawMap(list); if (map) { map.invalidateSize(); if (!fitted && pts?.length) { map.fitBounds(pts, {padding:[36, 36]}); fitted = true; } } }
+  else $('view').innerHTML = view === 'calendar' ? calendar(list) : list.length ? `<div class="list">${list.slice(0, upTo).map(e => row(e)).join('')}</div>${list.length > upTo ? `<button class="btn" data-more>Show more</button>` : ''}` : none;
 }
 
 /* ---- details and sign-up ---- */
@@ -142,12 +148,12 @@ let current = null, chosen = null;
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'their site'; } };
 function sheet(id, start) {
   const e = current = byId[id], a = ahead(e), m = mine.find(x => x.id === id);
-  chosen = start ?? m?.start ?? (pick(e) && a.find(s => !/^full/i.test(s.availability ?? '')) || a[0])?.start ?? null;
+  chosen = start ?? (e.sessions.some(s => s.start === m?.start) ? m.start : null) ?? (pick(e) && a.find(s => !/^full/i.test(s.availability ?? '')) || a[0])?.start ?? null;
   const choose = pick(e) && a.length > 1;
   const dates = choose ? a.map((s, i) => `<label class="pick"><input type="radio" name="when" id="w${i}" value="${s.start}" ${s.start === chosen ? 'checked' : ''}>${nice(s.start)}, ${time(s)}${s.availability ? `, ${esc(s.availability.toLowerCase())}` : ''}</label>`).join('') + (e.recurrence ? esc(e.recurrence) : '')
     : e.sessions.length ? e.sessions.map(s => `${nice(s.start)}, ${time(s)}`).join('<br>') + (e.recurrence ? `<br>${esc(e.recurrence)}` : '') : esc(e.recurrence || 'Arrange with the organizer');
   const facts = [['When', dates], ['Find it', code(e) && `Search for <b>${esc(code(e))}</b> on the college page`], ['Note', e.unsure ? "We couldn't confirm this today. Check with the organizer." : e.est && EST], ['Where', esc([e.venue, e.address || e.city].filter(Boolean).join(', ')) + (e.geo === 'exact' ? '' : '<br><span class="meta">Exact address not published</span>')], ['Cost', esc(cost(e))], ['Skills', esc(names(e))], ['Level', e.beginner === true ? 'Beginners welcome' : e.beginner === false ? 'Some experience needed' : null], ['Bring', e.bring && esc(e.bring)], ['Age', e.min_age && esc(e.min_age)], ['Spots', !choose && e.availability && esc(e.availability)], ['Checked', e.checked && nice(e.checked)]];
-  $('sheet').innerHTML = `${art(e)}<p class="credit">Example photo by ${credit(photo(e))}</p><button class="x" data-close aria-label="Close">×</button><div class="sheet"><h2 id="dt">${esc(e.title)}</h2><span class="meta">${kind(e)} with ${esc(e.org)}</span><p>${esc(e.desc)}</p><dl>${facts.filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
+  $('sheet').innerHTML = `${art(e, true)}<p class="credit">Example photo by ${photo(e) ? credit(photo(e)) : ''}</p><button class="x" data-close aria-label="Close">×</button><div class="sheet"><h2 id="dt">${esc(e.title)}</h2><span class="meta">${kind(e)} with ${esc(e.org)}</span><p>${esc(e.desc)}</p><dl>${facts.filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>
     <a class="btn go" id="signup" href="${esc(urlOf(e, chosen))}" target="_blank" rel="noopener">${full(e) || /^full/i.test(slot(e, chosen).availability ?? '') ? 'Waitlist' : 'Sign up'} at ${esc(host(e.url))}</a>
     <div class="ask" id="ask" ${m || asking === id ? '' : 'hidden'}><h3>Did you get a spot?</h3><div class="acts"><button class="btn go" data-spot="yes">Yes, I'm in</button><button class="btn" data-spot="wait">Still waiting</button></div></div>
     <button class="btn" data-spot="wait" id="later" ${m || asking === id ? 'hidden' : ''}>Save to my calendar</button></div>`;
@@ -156,12 +162,22 @@ function sheet(id, start) {
 }
 function keep(status) {
   mine = mine.filter(m => m.id !== current.id);
-  mine.push({id: current.id, start: chosen, status}); save('mine', mine); asking = null;
+  mine.push({id: current.id, start: chosen, status, copy: copyOf(current, chosen)}); save('mine', mine); asking = null;
   $('sheet').close(); draw(); go('mine'); toast(status === 'yes' ? 'Added to your calendar' : 'Saved as waiting');
 }
 
 /* ---- my calendar ---- */
-const booked = m => { const e = byId[m.id]; return pick(e) ? e.sessions.filter(s => s.start === m.start) : e.sessions; };
+const booked = m => { const e = byId[m.id]; if (!pick(e)) return e.sessions; const s = e.sessions.filter(s => s.start === m.start); return s.length ? s : m.copy.sessions; };
+/* what changed since this was saved, in words, or null */
+function change(m) {
+  const e = byId[m.id], ahead = l => l.filter(s => s.start >= TODAY).map(s => s.start.slice(0,16) + '|' + (s.end ?? '')).sort().join(), was = ahead(m.copy.sessions);
+  if (m.copy.sessions.length && !was) return null; /* already over */
+  if (e.hidden || e.gone) return 'This is no longer listed. It may be canceled, so check with the organizer.';
+  if (pick(e) && m.start && !e.sessions.some(s => s.start === m.start)) return 'This date is no longer listed. Check with the organizer.';
+  if (!pick(e) && was && ahead(e.sessions) !== was) return 'The time has changed. Check the new time below.';
+  if ((e.address ?? '') !== (m.copy.address ?? '')) return 'The place has changed. Check the new address below.';
+  return null;
+}
 const endOf = s => s.end ?? s.start;
 const clash = (a, b) => booked(a).some(x => booked(b).some(y => x.start.length > 10 && y.start.length > 10 && (x.start === y.start || (x.start < endOf(y) && y.start < endOf(x)))));
 const utc = s => { const g = new Date(s.slice(0,16) + ':00Z'), p = new Date(g.toLocaleString('en-US', {timeZone:TZ}) + ' UTC'); return new Date(+g + (g - p)).toISOString().replace(/[-:]|\.\d+/g, ''); };
@@ -182,7 +198,7 @@ async function apple(id) {
     toast('Open the file to add it to Apple Calendar');
   } catch { toast('The calendar file wasn\'t saved'); }
 }
-function mineCount() { $('mineBtn').textContent = 'My calendar' + (mine.length ? ` (${mine.length})` : ''); }
+function mineCount() { const n = mine.filter(change).length; $('mineBtn').textContent = 'My calendar' + (n ? `: ${n} changed` : mine.length ? ` (${mine.length})` : ''); $('mineBtn').classList.toggle('alert', !!n); }
 let myMonth = null;
 function myGrid() {
   const on = {};
@@ -198,11 +214,11 @@ function drawMine() {
   if (!mine.length) { $('mine').innerHTML = '<div class="empty"><h2>Your calendar is open</h2><p>Sign up for something and it will show up here.</p><button class="ghost" data-page="explore">Find something to do</button></div>'; return; }
   const list = [...mine].sort((a, b) => (a.start ?? '9').localeCompare(b.start ?? '9'));
   $('mine').innerHTML = '<h1 class="big">My calendar</h1>' + myGrid() + list.map(m => {
-    const e = byId[m.id], b = booked(m), off = e.hidden, done = b.length && b.every(s => endOf(s) < now), c = list.find(o => o !== m && clash(o, m));
+    const e = byId[m.id], b = booked(m), news = change(m), done = b.length && b.every(s => endOf(s) < now), c = list.find(o => o !== m && clash(o, m));
     return `<article class="mine" id="m-${m.id}"><span class="status ${m.status}">${done ? 'Done' : m.status === 'yes' ? 'Confirmed' : 'Waiting to hear back'}</span><h3>${esc(e.title)}</h3>
       ${b.length ? b.map(s => `<span class="when">${nice(s.start)}, ${time(s)}</span>`).join('') : `<span class="when">${esc(e.recurrence || 'No date set')}</span>`}
-      ${b.length && e.type === 'class' && e.recurrence ? `<span class="meta">${esc(e.recurrence)}. Only the first class is added to your calendar.</span>` : ''}<span class="meta">${esc(spot(e))}</span>${off ? `<p class="warn">This may be canceled or changed. Check with the organizer.</p>` : ''}${c ? `<p class="warn">Overlaps with ${esc(byId[c.id].title)}</p>` : ''}
-      <div class="acts">${m.status === 'yes' || done ? '' : `<button class="btn go" data-confirm="${m.id}">I got a spot</button>`}
+      ${b.length && e.type === 'class' && e.recurrence ? `<span class="meta">${esc(e.recurrence)}. Only the first class is added to your calendar.</span>` : ''}<span class="meta">${esc(spot(e))}</span>${news ? `<p class="warn">${news}</p>` : ''}${c ? `<p class="warn">Overlaps with ${esc(byId[c.id].title)}</p>` : ''}
+      <div class="acts">${news && !byId[m.id].gone && !byId[m.id].hidden ? `<button class="btn go" data-seen="${m.id}">${news.startsWith('This date') ? 'Pick a new date' : 'OK, got it'}</button>` : ''}${m.status === 'yes' || done ? '' : `<button class="btn go" data-confirm="${m.id}">I got a spot</button>`}
       ${b.map((s, i) => `<a class="btn" href="${esc(google(e, s))}" target="_blank" rel="noopener">Google Calendar${b.length > 1 ? `, ${fmt(s.start, {month:'short', day:'numeric'})}` : ''}</a>`).join('')}
       ${b.length ? `<button class="btn" data-ics="${m.id}">Apple Calendar</button>` : ''}
       <button class="btn plain" data-open="${m.id}">Details</button><button class="btn plain" data-remove="${m.id}">Remove</button></div></article>`;
@@ -215,19 +231,12 @@ const HOW = {group:'Teach a workshop', mentor:'Mentor one person', assist:'Help 
 const boxes = (id, o, type) => $(id).innerHTML = Object.entries(o).map(([k, v]) => `<label><input type="${type}" name="${id}" id="${id}-${k}" value="${k}">${v}</label>`).join('');
 boxes('tskills', SKILLS, 'checkbox'); boxes('tlevel', LEVEL, 'radio'); boxes('thow', HOW, 'checkbox');
 const ticked = id => [...document.querySelectorAll(`[name=${id}]:checked`)].map(x => x.value);
-const TEACH = 'https://khilvufscenbieqzlpqy.supabase.co/functions/v1/teach';
-const LIVE_SITE = 'https://ksinger2.github.io/toolbelt/';
-const canSend = ['ksinger2.github.io', 'localhost'].includes(location.hostname);
-async function send(body) {
-  const r = await fetch(TEACH, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Something went wrong');
-  return j;
-}
-let teacher = load('teacher', null), editing = null;
+let teacher = load('teacher', null), editing = null, side = 'teacher', orgSent = false;
 if (teacher && !teacher.id) teacher = null; /* saved by the old demo form, never sent */
 function drawTeach() {
-  $('tform').hidden = !!teacher; $('tdone').hidden = !teacher; if (!teacher) return;
+  document.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-selected', b.dataset.side === side));
+  $('oform').hidden = side !== 'org' || orgSent; $('odone').hidden = side !== 'org' || !orgSent;
+  $('tform').hidden = side !== 'teacher' || !!teacher; $('tdone').hidden = side !== 'teacher' || !teacher; if (!teacher) return;
   const t = teacher, say = (ks, o) => ks.map(k => o[k]).filter(Boolean).join(', ');
   $('tdone').innerHTML = `<h1 class="big">Thanks, ${esc(t.name)}</h1><p>We got your sign-up. We'll email you when there's a place to teach.</p>
     <dl><dt>Skills</dt><dd>${esc(say(t.skills, SKILLS))}</dd><dt>Level</dt><dd>${esc(say([t.level], LEVEL))}</dd><dt>Help</dt><dd>${esc(say(t.how, HOW))}</dd><dt>City</dt><dd>${esc(t.city)}</dd><dt>Email</dt><dd>${esc(t.email)}</dd></dl>
@@ -236,16 +245,19 @@ function drawTeach() {
 $('tform').addEventListener('submit', async ev => {
   ev.preventDefault();
   const t = {skills:ticked('tskills'), level:ticked('tlevel')[0], how:ticked('thow'), name:$('tname').value.trim(), email:$('temail').value.trim(), city:$('tcity').value.trim()};
-  const bad = !t.skills.length ? ['Choose at least one skill.', 'tskills-carpentry'] : !t.level ? ['Choose your experience.', 'tlevel-hobby'] : !t.how.length ? ['Choose how you want to help.', 'thow-group'] : !t.name ? ['Enter your name.', 'tname'] : !/^\S+@\S+\.\S+$/.test(t.email) ? ['Enter a full email address, like name@example.com.', 'temail'] : !t.city ? ['Enter your city.', 'tcity'] : null;
-  $('err').hidden = !bad; if (bad) { $('err').textContent = bad[0]; $(bad[1]).focus(); return; }
-  const go = $('tgo'), fail = m => { $('err').hidden = false; $('err').textContent = m; };
-  if (!canSend) return fail(`This is a preview. Sign up at ${LIVE_SITE}`);
-  go.disabled = true; go.textContent = 'Sending…';
-  try {
-    const {id, token} = await send({...t, id:editing?.id, token:editing?.token, website:$('twebsite').value});
-    teacher = {...t, id, token}; editing = null; save('teacher', teacher); $('tform').reset(); drawTeach(); scrollTo(0, 0);
-  } catch (e) { fail(e.message === 'Too many sign-ups right now' ? 'We\'re getting a lot of sign-ups. Try again in an hour.' : 'Your sign-up wasn\'t sent. Check your connection and try again.'); }
-  finally { go.disabled = false; go.textContent = 'Sign up to teach'; }
+  const bad = !t.skills.length ? ['Choose at least one skill.', 'tskills-carpentry'] : !t.level ? ['Choose your experience.', 'tlevel-hobby'] : !t.how.length ? ['Choose how you want to help.', 'thow-group'] : !t.name ? ['Enter your name.', 'tname'] : !isEmail(t.email) ? ['Enter a full email address, like name@example.com.', 'temail'] : !t.city ? ['Enter your city.', 'tcity'] : null;
+  if (bad) return wrong($('tform'), ...bad);
+  const got = await submit($('tform'), {kind:'teacher', ...t, id:editing?.id, token:editing?.token});
+  if (!got) return;
+  teacher = {...t, id:got.id, token:got.token}; editing = null; save('teacher', teacher); $('tform').reset(); drawTeach(); scrollTo(0, 0);
+});
+boxes('oskills', SKILLS, 'checkbox');
+$('oform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const v = id => $(id).value.trim(), o = {org:v('oorg'), site:v('osite'), about:v('oabout'), name:v('oname'), email:v('oemail'), city:v('ocity'), skills:ticked('oskills')};
+  const bad = !o.org ? ['Enter your organization\'s name.', 'oorg'] : !o.about ? ['Tell us what beginners can do with you.', 'oabout'] : !o.name ? ['Enter your name.', 'oname'] : !isEmail(o.email) ? ['Enter a full email address, like name@example.com.', 'oemail'] : !o.city ? ['Enter your city.', 'ocity'] : null;
+  if (bad) return wrong($('oform'), ...bad);
+  if (await submit($('oform'), {kind:'org', ...o})) { orgSent = true; $('oform').reset(); drawTeach(); scrollTo(0, 0); }
 });
 function editTeach() {
   const t = editing = teacher; teacher = null; drawTeach();
@@ -270,6 +282,7 @@ document.addEventListener('click', ev => {
   else if (d.view) { view = d.view; save('view', view); draw(); }
   else if (d.page) go(d.page);
   else if (d.sheet) choose(d.sheet);
+  else if ('more' in d) { upTo += 40; draw(); }
   else if (d.skill || d.filter || 'wipe' in d) {
     if (d.skill) flip(skills, d.skill); else if (d.filter) flip(filters, d.filter); else (panel === 'skills' ? skills : filters).clear();
     save('skills', [...skills]); save('filters', [...filters]); draw(); choose(panel);
@@ -283,15 +296,19 @@ document.addEventListener('click', ev => {
   else if (d.open) sheet(d.open, d.start);
   else if (d.spot) keep(d.spot);
   else if (d.confirm) { mine.find(m => m.id === d.confirm).status = 'yes'; save('mine', mine); drawMine(); toast('Marked as confirmed'); }
+  else if (d.seen) { const m = mine.find(m => m.id === d.seen), e = byId[m.id]; if (pick(e) && !e.sessions.some(s => s.start === m.start)) sheet(e.id); else { m.copy = copyOf(e, m.start); save('mine', mine); drawMine(); } }
   else if (d.mm) { const w = day(myMonth); myMonth = key(new Date(w.getFullYear(), w.getMonth() + +d.mm, 1, 12)); drawMine(); }
   else if (d.goto) $('m-' + d.goto).scrollIntoView({block:'start'});
+  else if (d.side) { side = d.side; drawTeach(); }
+  else if ('omore' in d) { orgSent = false; drawTeach(); }
   else if ('tedit' in d) editTeach();
-  else if ('tdrop' in d) { b.disabled = true; send({remove:true, id:teacher.id, token:teacher.token}).then(() => { teacher = null; save('teacher', null); drawTeach(); toast('Your details were removed'); }).catch(() => { b.disabled = false; toast('Your details weren\'t removed. Try again.'); }); }
+  else if ('tdrop' in d) { b.disabled = true; post({remove:true, id:teacher.id, token:teacher.token}).then(() => { teacher = null; save('teacher', null); drawTeach(); toast('Your details were removed'); }).catch(() => { b.disabled = false; toast('Your details weren\'t removed. Try again.'); }); }
   else if (d.ics) apple(d.ics);
   else if (d.remove) { const old = mine; mine = mine.filter(m => m.id !== d.remove); save('mine', mine); drawMine(); toast('Removed here. Cancel with the organizer too.', () => { mine = old; save('mine', mine); drawMine(); }); }
 });
 document.addEventListener('change', ev => { if (ev.target.name === 'when') { chosen = ev.target.value; $('signup').href = urlOf(current, chosen); $('signup').textContent = `${/^full/i.test(slot(current, chosen).availability ?? '') || full(current) ? 'Waitlist' : 'Sign up'} at ${host(urlOf(current, chosen))}`; } });
 if (!['calendar', 'map', 'list'].includes(view)) view = 'list';
 { const first = LIVE.flatMap(e => ahead(e).map(s => s.start)).sort()[0]; if (first) week = first.slice(0,10); }
-go('explore');
+const fromHash = () => { const h = location.hash.slice(1); if (h === 'organizations' || h === 'teach') { side = h === 'teach' ? 'teacher' : 'org'; go('teach'); } else if (h === 'my-calendar') go('mine'); else go('explore'); };
+addEventListener('hashchange', fromHash); fromHash();
 }

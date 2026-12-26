@@ -19,9 +19,20 @@ GitHub runs it every morning (`.github/workflows/daily.yml`) and puts the new ve
 sites with The Events Calendar, and `ics` for Google Calendar and other iCal links.
 **To add one listing,** copy an entry in `data/listings.json` and give it a new `id`.
 
-## Teach form
+## Forms
 
-Sign-ups go to `supabase/functions/teach`, which saves them in a private Supabase table
-(`teacher_signups`) and emails the site owner through Resend. The public can't read the table.
-The daily run checks that the form works and sends any email that failed earlier.
-The Resend key is stored as the project secret `RESEND_API_KEY`; the owner's address is in `app_settings`.
+Teachers, organizations and messages go to `supabase/functions/teach`, which saves them in private
+Supabase tables. Nobody outside can read them. To approve or decline, change the `status` column.
+
+- Bots are slowed by a small puzzle the browser solves, and each visitor gets 10 tries an hour.
+- The daily run checks that the forms work and sends one summary email of anything new.
+- Settings are in the private `app_settings` table: `notify_email` (who gets the summary),
+  `mail_from` (the sender, once a domain is set up in Resend), and `sites` (web addresses allowed
+  to send forms, separated by commas).
+- The Resend key is the project secret `RESEND_API_KEY`.
+- `node --test tests/forms.test.mjs` tests the rules.
+
+## Hosting
+
+GitHub Pages is the current host. `wrangler.jsonc` is ready for Cloudflare: import this repository
+under Workers & Pages, and every push goes online by itself. Add the new address to `sites`.

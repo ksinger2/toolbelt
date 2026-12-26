@@ -21,7 +21,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
       - run: python -m unittest discover tests
+      - run: node --test tests/forms.test.mjs
       - run: python update.py
       - run: cat data/last-run.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save the changes
