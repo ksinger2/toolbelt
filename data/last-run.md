@@ -16,9 +16,9 @@
 - Irrigation with Lab (LANHT 17)
 
 ## Site blocked the check (kept as is): 5
-- Hands-On Workshop: Dormant Fruit Tree Pruning
+- Welding Class
 - Aircraft restoration crew
 - Ship restoration crew
 - Open Shop bike volunteer
-- Presidio Forest Stewards
+- Introduction to City Apprenticeships (info session)
 
