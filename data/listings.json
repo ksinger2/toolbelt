@@ -221,10 +221,7 @@
   "availability": "Volunteer sign-up open",
   "url": "https://repaircafesv.org/tully-community-branch-library/",
   "checked": "2026-12-25",
-  "photo": "cafe1",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe1"
  },
  {
   "id": "e4cc04b02",
@@ -257,10 +254,7 @@
   "availability": "Volunteer sign-up open",
   "url": "https://repaircafesv.org/milpitas-library/",
   "checked": "2026-12-25",
-  "photo": "cafe2",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe2"
  },
  {
   "id": "e81a6a0eb",
@@ -293,10 +287,7 @@
   "availability": "Volunteer sign-up open",
   "url": "https://repaircafesv.org/bascom-branch-library/",
   "checked": "2026-12-25",
-  "photo": "cafe3",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe3"
  },
  {
   "id": "e48930d4b",
@@ -329,10 +320,7 @@
   "availability": "Volunteer sign-up open",
   "url": "https://repaircafesv.org/repair-cafe-at-the-mountain-view-senior-center-7/",
   "checked": "2026-12-25",
-  "photo": "cafe4",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe4"
  },
  {
   "id": "e1b985e93",
@@ -365,10 +353,7 @@
   "availability": "Volunteer sign-up coming soon",
   "url": "https://repaircafesv.org/museum-of-american-heritage/",
   "checked": "2026-12-25",
-  "photo": "cafe5",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe5"
  },
  {
   "id": "ec8189a35",
@@ -1656,10 +1641,7 @@
   "availability": "Sign up through the Volunteer Opportunities page",
   "url": "https://repaircafesv.org/willow-glen-community-center/",
   "checked": "2026-12-25",
-  "photo": "cafe6",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe6"
  },
  {
   "id": "e4bd54f58",
@@ -1694,10 +1676,7 @@
   "availability": "Sign up through the Volunteer Opportunities page",
   "url": "https://repaircafesv.org/almaden-branch-library/",
   "checked": "2026-12-25",
-  "photo": "cafe1",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "cafe1"
  },
  {
   "id": "e48ba6897",
@@ -2341,10 +2320,7 @@
   "availability": "Contact the theatre for the next build dates; none posted",
   "url": "https://aeofberkeley.org/play-a-part/volunteer/186-set-builder",
   "checked": "2026-12-25",
-  "photo": "set2",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "set2"
  },
  {
   "id": "e358d930e",
@@ -2373,10 +2349,7 @@
   "availability": "Moving to 2450 Charleston Rd, Mountain View: confirm location first",
   "url": "https://bikex.org/volunteer",
   "checked": "2026-12-25",
-  "photo": "bike3",
-  "fails": [
-   "2026-12-25"
-  ]
+  "photo": "bike3"
  },
  {
   "id": "e2f1be833",
@@ -4284,124 +4257,6 @@
   "photo": "build6"
  },
  {
-  "title": "MIG Welding Mild Steel (Equipment Training)",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "welding"
-  ],
-  "desc": "Learn to join mild steel sheet with a MIG welder, from thin gauge up to 3/8 inch.",
-  "cost": "$65",
-  "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539552",
-  "availability": "Full",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": true,
-  "sessions": [
-   {
-    "start": "2026-12-29T17:30",
-    "end": "2026-12-29T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539552",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-05T17:30",
-    "end": "2027-01-05T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539554",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-13T17:00",
-    "end": "2027-01-13T19:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616551",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-20T17:00",
-    "end": "2027-01-20T19:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539581",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-28T17:30",
-    "end": "2027-01-28T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539586",
-    "availability": "2 of 4 spots open"
-   },
-   {
-    "start": "2027-02-03T17:30",
-    "end": "2027-02-03T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539595",
-    "availability": "1 of 4 spots open"
-   },
-   {
-    "start": "2027-02-11T17:30",
-    "end": "2027-02-11T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539613",
-    "availability": "1 of 4 spots open"
-   },
-   {
-    "start": "2027-02-17T17:00",
-    "end": "2027-02-17T19:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539615",
-    "availability": "2 of 4 spots open"
-   },
-   {
-    "start": "2027-02-24T17:30",
-    "end": "2027-02-24T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539616",
-    "availability": "3 of 4 spots open"
-   }
-  ],
-  "id": "e6e428b1e",
-  "feed_id": "e7e453b02",
-  "checked": "2026-12-25",
-  "bring": "Your own safety glasses if you have them; loaners supplied. Natural-fiber long sleeves and pants",
-  "photo": "weld4"
- },
- {
-  "title": "Small Appliance Repair",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "repair",
-   "electrical"
-  ],
-  "desc": "Open up household gadgets, see how they are built, and use simple tools to find and fix faults.",
-  "cost": "$70",
-  "min_age": "15+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
-  "availability": "5 of 6 spots open",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-14T19:30",
-    "end": "2027-01-14T22:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
-    "availability": "5 of 6 spots open"
-   }
-  ],
-  "id": "e81c96a24",
-  "feed_id": "eb7ad3b96",
-  "checked": "2026-12-25",
-  "photo": "cafe1"
- },
- {
   "title": "Bridgeport Mill (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4448,7 +4303,7 @@
   "photo": "mlathe1"
  },
  {
-  "title": "Introduction to Lathe (Equipment Training)",
+  "title": "Small Appliance Repair",
   "org": "Maker Nexus",
   "type": "workshop",
   "venue": "Maker Nexus",
@@ -4458,42 +4313,29 @@
   "lng": -122.0056,
   "geo": "exact",
   "skills": [
-   "woodworking",
-   "tools"
+   "repair",
+   "electrical"
   ],
-  "desc": "Mount a square block on a wood lathe, turn it round and shape it with different cutting tools.",
-  "cost": "$55",
-  "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539551",
-  "availability": "Full",
+  "desc": "Open up household gadgets, see how they are built, and use simple tools to find and fix faults.",
+  "cost": "$70",
+  "min_age": "15+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
+  "availability": "5 of 6 spots open",
   "beginner": true,
   "source": "maker-nexus",
-  "choose": true,
+  "choose": false,
   "sessions": [
    {
-    "start": "2026-12-28T19:30",
-    "end": "2026-12-28T21:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539551",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-01-25T20:00",
-    "end": "2027-01-25T22:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485439",
-    "availability": "Full"
-   },
-   {
-    "start": "2027-02-22T20:00",
-    "end": "2027-02-22T22:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518551",
-    "availability": "Full"
+    "start": "2027-01-14T19:30",
+    "end": "2027-01-14T22:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485425",
+    "availability": "5 of 6 spots open"
    }
   ],
-  "id": "eae35a4e9",
-  "feed_id": "e44f50756",
+  "id": "e81c96a24",
+  "feed_id": "eb7ad3b96",
   "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
-  "photo": "lathe1"
+  "photo": "cafe1"
  },
  {
   "title": "Woodshop I: Tools for Wood Preparation (Equipment Training)",
@@ -4709,6 +4551,137 @@
   "photo": "mlathe2"
  },
  {
+  "title": "Introduction to Lathe (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "woodworking",
+   "tools"
+  ],
+  "desc": "Mount a square block on a wood lathe, turn it round and shape it with different cutting tools.",
+  "cost": "$55",
+  "min_age": "14+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539551",
+  "availability": "Full",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": true,
+  "sessions": [
+   {
+    "start": "2026-12-28T19:30",
+    "end": "2026-12-28T21:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539551",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-25T20:00",
+    "end": "2027-01-25T22:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485439",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-02-22T20:00",
+    "end": "2027-02-22T22:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7518551",
+    "availability": "Full"
+   }
+  ],
+  "id": "eae35a4e9",
+  "feed_id": "e44f50756",
+  "checked": "2026-12-25",
+  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
+  "photo": "lathe1"
+ },
+ {
+  "title": "MIG Welding Mild Steel (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "welding"
+  ],
+  "desc": "Learn to join mild steel sheet with a MIG welder, from thin gauge up to 3/8 inch.",
+  "cost": "$65",
+  "min_age": "14+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539552",
+  "availability": "Full",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": true,
+  "sessions": [
+   {
+    "start": "2026-12-29T17:30",
+    "end": "2026-12-29T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539552",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-05T17:30",
+    "end": "2027-01-05T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539554",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-13T17:00",
+    "end": "2027-01-13T19:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616551",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-20T17:00",
+    "end": "2027-01-20T19:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539581",
+    "availability": "Full"
+   },
+   {
+    "start": "2027-01-28T17:30",
+    "end": "2027-01-28T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539586",
+    "availability": "2 of 4 spots open"
+   },
+   {
+    "start": "2027-02-03T17:30",
+    "end": "2027-02-03T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539595",
+    "availability": "1 of 4 spots open"
+   },
+   {
+    "start": "2027-02-11T17:30",
+    "end": "2027-02-11T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539613",
+    "availability": "1 of 4 spots open"
+   },
+   {
+    "start": "2027-02-17T17:00",
+    "end": "2027-02-17T19:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539615",
+    "availability": "2 of 4 spots open"
+   },
+   {
+    "start": "2027-02-24T17:30",
+    "end": "2027-02-24T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7539616",
+    "availability": "3 of 4 spots open"
+   }
+  ],
+  "id": "e6e428b1e",
+  "feed_id": "e7e453b02",
+  "checked": "2026-12-25",
+  "bring": "Your own safety glasses if you have them; loaners supplied. Natural-fiber long sleeves and pants",
+  "photo": "weld4"
+ },
+ {
   "title": "Clausing Metal Lathe (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4785,6 +4758,42 @@
   "photo": "wood2"
  },
  {
+  "title": "Soldering for Electronics (Equipment Training)",
+  "org": "Maker Nexus",
+  "type": "workshop",
+  "venue": "Maker Nexus",
+  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
+  "city": "Sunnyvale",
+  "lat": 37.4043,
+  "lng": -122.0056,
+  "geo": "exact",
+  "skills": [
+   "electrical",
+   "repair"
+  ],
+  "desc": "Solder components and wires, splice old cables back together, and learn to undo mistakes.",
+  "cost": "$45",
+  "min_age": "13+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
+  "availability": "3 of 6 spots open",
+  "beginner": true,
+  "source": "maker-nexus",
+  "choose": false,
+  "sessions": [
+   {
+    "start": "2027-01-09T14:00",
+    "end": "2027-01-09T16:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
+    "availability": "3 of 6 spots open"
+   }
+  ],
+  "id": "e962c24de",
+  "feed_id": "ea0858faf",
+  "checked": "2026-12-25",
+  "bring": "Closed-toe shoes, long pants, natural-fiber clothes",
+  "photo": "solder2"
+ },
+ {
   "title": "Tools for Metal Cutting & Drilling (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
@@ -4820,7 +4829,7 @@
   "photo": "drill3"
  },
  {
-  "title": "Router Fundamentals (Equipment Training)",
+  "title": "Home Electrical Repair I: Switches, Outlets, & 120v Circuits",
   "org": "Maker Nexus",
   "type": "workshop",
   "venue": "Maker Nexus",
@@ -4830,30 +4839,29 @@
   "lng": -122.0056,
   "geo": "exact",
   "skills": [
-   "woodworking",
-   "tools"
+   "electrical",
+   "repair"
   ],
-  "desc": "Shape edges and cut channels with handheld, plunge and table routers. Woodshop I and II suggested first.",
-  "cost": "$50",
-  "min_age": "14+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
-  "availability": "Full",
-  "beginner": null,
+  "desc": "Replace a switch, an outlet and a ceiling light on a life-size open wall, and check that outlets are wired correctly.",
+  "cost": "$70",
+  "min_age": "15+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
+  "availability": "4 of 8 spots open",
+  "beginner": true,
   "source": "maker-nexus",
   "choose": false,
   "sessions": [
    {
-    "start": "2027-02-25T17:30",
-    "end": "2027-02-25T19:30",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
-    "availability": "Full"
+    "start": "2027-01-14T16:30",
+    "end": "2027-01-14T19:00",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
+    "availability": "4 of 8 spots open"
    }
   ],
-  "id": "e7377263b",
-  "feed_id": "e914dda3f",
+  "id": "e649790be",
+  "feed_id": "e1fa5b892",
   "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
-  "photo": "saw2"
+  "photo": "elec3"
  },
  {
   "title": "Basic Home Repair",
@@ -4892,7 +4900,7 @@
   "photo": "siding"
  },
  {
-  "title": "Home Electrical Repair I: Switches, Outlets, & 120v Circuits",
+  "title": "Router Fundamentals (Equipment Training)",
   "org": "Maker Nexus",
   "type": "workshop",
   "venue": "Maker Nexus",
@@ -4902,29 +4910,30 @@
   "lng": -122.0056,
   "geo": "exact",
   "skills": [
-   "electrical",
-   "repair"
+   "woodworking",
+   "tools"
   ],
-  "desc": "Replace a switch, an outlet and a ceiling light on a life-size open wall, and check that outlets are wired correctly.",
-  "cost": "$70",
-  "min_age": "15+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
-  "availability": "4 of 8 spots open",
-  "beginner": true,
+  "desc": "Shape edges and cut channels with handheld, plunge and table routers. Woodshop I and II suggested first.",
+  "cost": "$50",
+  "min_age": "14+",
+  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
+  "availability": "Full",
+  "beginner": null,
   "source": "maker-nexus",
   "choose": false,
   "sessions": [
    {
-    "start": "2027-01-14T16:30",
-    "end": "2027-01-14T19:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7485419",
-    "availability": "4 of 8 spots open"
+    "start": "2027-02-25T17:30",
+    "end": "2027-02-25T19:30",
+    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7631643",
+    "availability": "Full"
    }
   ],
-  "id": "e649790be",
-  "feed_id": "e1fa5b892",
+  "id": "e7377263b",
+  "feed_id": "e914dda3f",
   "checked": "2026-12-25",
-  "photo": "elec3"
+  "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
+  "photo": "saw2"
  },
  {
   "title": "Wood Joinery for Picture Frames",
@@ -4960,42 +4969,6 @@
   "checked": "2026-12-25",
   "bring": "Closed-toe shoes, long pants, form-fitting clothes; own safety glasses and hearing protection if you have them (loaners supplied)",
   "photo": "saw1"
- },
- {
-  "title": "Soldering for Electronics (Equipment Training)",
-  "org": "Maker Nexus",
-  "type": "workshop",
-  "venue": "Maker Nexus",
-  "address": "1330 Orleans Drive, Sunnyvale, CA 94089",
-  "city": "Sunnyvale",
-  "lat": 37.4043,
-  "lng": -122.0056,
-  "geo": "exact",
-  "skills": [
-   "electrical",
-   "repair"
-  ],
-  "desc": "Solder components and wires, splice old cables back together, and learn to undo mistakes.",
-  "cost": "$45",
-  "min_age": "13+",
-  "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
-  "availability": "3 of 6 spots open",
-  "beginner": true,
-  "source": "maker-nexus",
-  "choose": false,
-  "sessions": [
-   {
-    "start": "2027-01-09T14:00",
-    "end": "2027-01-09T16:00",
-    "url": "https://app.amilia.com/store/en/makernexus/shop/activities/7616529",
-    "availability": "3 of 6 spots open"
-   }
-  ],
-  "id": "e962c24de",
-  "feed_id": "ea0858faf",
-  "checked": "2026-12-25",
-  "bring": "Closed-toe shoes, long pants, natural-fiber clothes",
-  "photo": "solder2"
  },
  {
   "title": "Sheet Metal Basics (Equipment Training)",
