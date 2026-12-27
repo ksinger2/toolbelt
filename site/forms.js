@@ -1,6 +1,6 @@
 /* shared by the main page and the privacy page */
 const $ = id => document.getElementById(id);
-const FORMS = 'https://khilvufscenbieqzlpqy.supabase.co/functions/v1/teach';
+const FORMS = 'https://dupzcmjssihqdzbidqxu.supabase.co/functions/v1/toolbelt-teach';
 const LIVE_SITE = 'toolbelt.backtoirl.com';
 const post = async body => { const r = await fetch(FORMS, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error), {status:r.status}); return j; };
 /* a small sum for the browser, so that bots can't send thousands of forms cheaply */

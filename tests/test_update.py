@@ -107,6 +107,12 @@ class Pages(unittest.TestCase):
             ls, _ = go(ls, {"https://page.test/a": (403, "")}, now=f"2027-01-0{day}T06:00")
         self.assertTrue(u.visible(ls[0]))
 
+    def test_robot_check_page_never_hides(self):
+        for page in ("<title>One moment</title><script>go()</script>", "<h1>Just a moment</h1><p>Checking your browser before you continue. " + "Please wait. " * 40):
+            self.assertEqual(u.look(one(), 200, page, NOW), "blocked")
+        real = "<p>Our events calendar and shop news. " + "Come and visit us this winter. " * 20
+        self.assertEqual(u.look(one(), 200, real, NOW), "mismatch")
+
     def test_many_failures_stop_the_run(self):
         with self.assertRaises(SystemExit):
             go([one(), one(id="e2")], {"https://page.test/a": (404, "")})

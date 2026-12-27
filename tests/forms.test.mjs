@@ -1,7 +1,7 @@
 // Run with: node --test tests/forms.test.mjs   (Node 22.18 or newer)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { handle, solved } from "../supabase/functions/teach/handler.ts";
+import { handle, solved } from "../supabase/functions/toolbelt-teach/handler.ts";
 
 const SITE = "https://site.test", KEY = "secret";
 function fake() {
@@ -11,6 +11,7 @@ function fake() {
     claimAttempt: async (v, n) => tries.some((t) => t[1] === n) ? "used" : tries.filter((t) => t[0] === v).length >= 10 ? "slow" : (tries.push([v, n]), "ok"),
     claimSummary: async () => state.sent ? false : (state.sent = true),
     releaseSummary: async () => { state.sent = false; },
+    tidy: async () => { state.tidied = true; },
     insert: async (t, r) => { const x = { id: crypto.randomUUID(), token: crypto.randomUUID(), ...r }; rows[t].push(x); return x; },
     update: async (t, m, r) => { const x = rows[t].find((x) => x.id === m.id && x.token === m.token); return x ? Object.assign(x, r) : null; },
     remove: async (t, m) => { rows[t] = rows[t].filter((x) => x.id !== m.id || x.token !== m.token); },

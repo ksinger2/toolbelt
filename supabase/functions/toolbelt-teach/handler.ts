@@ -7,6 +7,7 @@ export type Store = {
   claimAttempt(visitor: string, nonce: string): Promise<string>;
   claimSummary(): Promise<boolean>;
   releaseSummary(): Promise<void>;
+  tidy(): Promise<void>;
   insert(table: string, row: Record<string, unknown>): Promise<Record<string, unknown>>;
   update(table: string, match: Record<string, string>, row: Record<string, unknown>): Promise<Record<string, unknown> | null>;
   remove(table: string, match: Record<string, string>): Promise<void>;
@@ -114,7 +115,8 @@ export async function handle(req: Request, store: Store, mail: Mailer, secret: s
         const base = `${crypto.randomUUID()}.${now}`;
         return reply(200, { puzzle: `${base}.${await sign(secret, base)}`, bits: BITS });
       }
-      return reply(200, { ok: true, summary: await summary(store, mail) }); // the daily run calls this
+      await store.tidy(); // the daily run calls this: old spam codes go, then the summary is sent
+      return reply(200, { ok: true, summary: await summary(store, mail) });
     }
     if (req.method !== "POST" || !known) return reply(403, { error: "Not allowed" });
     const raw = await req.text();

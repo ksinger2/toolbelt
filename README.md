@@ -27,10 +27,11 @@ and the section numbers with them. `soldout` marks a page that says "Sold out" i
 
 ## Forms
 
-Teachers, organizations, messages, bug reports and requests go to `supabase/functions/teach`, which saves them in private
-Supabase tables. Nobody outside can read them. To approve or decline, change the `status` column.
-Bug reports, ideas, and location and skill requests are in the `feedback` table: set `status` to planned, done or declined as you go.
-A skill a teacher typed in is in `teacher_signups.other_skill`.
+Teachers, organizations, messages, bug reports and requests go to `supabase/functions/toolbelt-teach`, which saves them in private
+Supabase tables. The Supabase project is `hobby-map`, shared with Hobby Map, so everything of Toolbelt's starts with `toolbelt_`
+(`supabase/tables.sql`). The email key is the secret `TOOLBELT_RESEND_API_KEY`. Nobody outside can read them. To approve or decline, change the `status` column.
+Bug reports, ideas, and location and skill requests are in the `toolbelt_feedback` table: set `status` to planned, done or declined as you go.
+A skill a teacher typed in is in `toolbelt_teacher_signups.other_skill`.
 
 - Bots are slowed by a small puzzle the browser solves, and each visitor gets 10 tries an hour.
 - The daily run checks that the forms work and sends one summary email of anything new.

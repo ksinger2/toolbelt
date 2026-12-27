@@ -270,6 +270,12 @@ def has_date(text, day):
                 or re.search(rf"\b0?{d.month}/0?{d.day}\b", text) or re.search(rf"\b{d.day}\s+{month}\b", text, re.I))
 
 
+def is_stand_in(text):
+    """A robot check or near-empty page sent in place of the real one. It says nothing about the listing."""
+    seen = clean(re.sub(r"<(script|style|noscript).*?</\1>", "", text, flags=re.S | re.I))
+    return len(seen) < 300 or (len(seen) < 3000 and bool(re.search(r"captcha|not a robot|are you human|verify(ing)? (that )?you|checking your browser|just a moment|unusual traffic|access denied", seen, re.I)))
+
+
 def look(e, status, text, now):
     """What the page says about a listing: ok, gone, cancelled, mismatch or blocked."""
     if status in (404, 410):
@@ -285,6 +291,8 @@ def look(e, status, text, now):
     words = [w for w in re.findall(r"[a-z]{4,}", e["title"].lower()) if w not in STOP]
     title = not words or sum(w in low for w in words) / len(words) >= 0.6
     ahead = [s for s in e["sessions"] if upcoming(s, now)]
+    if not title and is_stand_in(text):
+        return "blocked"
     dated = e.get("check") == "title" or not ahead or any(has_date(clean(text) + " " + text, s["start"]) for s in ahead)
     return "ok" if title and dated else "mismatch"
 
