@@ -1,9 +1,6 @@
-# Daily pull, 2026-12-26
+# Daily pull, 2026-12-27
 
 158 listings before, 158 now, 128 showing.
-
-## Changed: 1
-- Metal Lathe Class
 
 ## Full, not shown: 30
 - Basic Electricity (E/ET 203) (Laney College)
@@ -29,9 +26,9 @@
 - Residential House Wiring (E/ET 217) (Laney College)
 - Wire Feed (MIG) Welding I (WELD 204A) (Laney College)
 - Irrigation with Lab (LANHT 17) (Merritt College)
-- Bridgeport Mill (Equipment Training) (Maker Nexus)
-- Clausing Metal Lathe (Equipment Training) (Maker Nexus)
 - Introduction to Lathe (Equipment Training) (Maker Nexus)
+- Clausing Metal Lathe (Equipment Training) (Maker Nexus)
+- Bridgeport Mill (Equipment Training) (Maker Nexus)
 - Basic Wood Box Building (Maker Nexus)
 - Sheet Metal Basics (Equipment Training) (Maker Nexus)
 - Tools for Metal Cutting & Drilling (Equipment Training) (Maker Nexus)
