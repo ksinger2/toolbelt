@@ -1,12 +1,20 @@
-# Daily pull, 2026-12-28
+# Daily pull, 2026-12-29
 
-158 listings before, 158 now, 126 showing.
+158 listings before, 160 now, 130 showing.
 
-## Changed: 2
-- Bridgeport Mill (Equipment Training)
-- Clausing Metal Lathe (Equipment Training)
+## New: 2
+- Home Electrical Repair II: Breaker Panels, Conduit, & 240v Circuits (Maker Nexus)
+- Planning for Cabinetry Projects (Maker Nexus)
 
-## Full, not shown: 32
+## Changed: 6
+- Introduction to Lathe (Equipment Training)
+- Woodshop II: Saws & Sanders (Equipment Training)
+- Woodshop I: Tools for Wood Preparation (Equipment Training)
+- Small Appliance Repair
+- Tools for Metal Cutting & Drilling (Equipment Training)
+- Sheet Metal Basics (Equipment Training)
+
+## Full, not shown: 30
 - Basic Electricity (E/ET 203) (Laney College)
 - Residential Plumbing for Carpenters (CARP 232) (Laney College)
 - Introduction to Welding (WELD 205) (Laney College)
@@ -16,7 +24,7 @@
 - Air Conditioning Principles (AIRC 121) (San Jose City College)
 - Concrete Construction (CNSTR 105) (San Jose City College)
 - Interior/Exterior Finish (CNSTR 104) (San Jose City College)
-- Intro to Welding (Visual Philosophy)
+- Intro to Blacksmithing (Visual Philosophy)
 - Metal Shop: An Introduction to MIG Welding and Metal Arts (Chimera Arts)
 - Woodshop: Turning Wooden Bowls (Chimera Arts)
 - End-grain Cutting Boards (Rockler Woodworking and Hardware)
@@ -34,29 +42,24 @@
 - Irrigation with Lab (LANHT 17) (Merritt College)
 - Introduction to Lathe (Equipment Training) (Maker Nexus)
 - Bridgeport Mill (Equipment Training) (Maker Nexus)
-- Clausing Metal Lathe (Equipment Training) (Maker Nexus)
 - Basic Wood Box Building (Maker Nexus)
-- Sheet Metal Basics (Equipment Training) (Maker Nexus)
+- Clausing Metal Lathe (Equipment Training) (Maker Nexus)
 - Router Fundamentals (Equipment Training) (Maker Nexus)
-- Tools for Metal Cutting & Drilling (Equipment Training) (Maker Nexus)
 
-## Couldn't confirm: 8
-- Repair Café volunteer: Tully Community Branch Library
-- Repair Café volunteer: Milpitas Library
-- Repair Café volunteer: Bascom Branch Library
-- Repair Café volunteer: Mountain View Senior Center
-- Repair Café volunteer: Museum of American Heritage
-- Repair Café volunteer: Willow Glen Community Center
-- Repair Café volunteer: Almaden Branch Library
+## Couldn't confirm: 1
 - Ship engineering and deck crew
 
 ## Site blocked the check (kept as is): 8
-- Spring Rebuilding Days
-- Historic train restoration shop crew
 - Welding Class
 - Aircraft restoration crew
 - Ship restoration crew
-- Theatre set builder
-- Bike repair workday
 - Open Shop bike volunteer
+- Construction Pre-Apprenticeship Skills (CONST 012N)
+- Introduction to Tree Care and Urban Forestry (HORT 179)
+- Nursery and Greenhouse Practices (HORT 168)
+- Introduction to City Apprenticeships (info session)
+
+## Calendars that didn't answer: 2
+- Los Medanos College open spots
+- Diablo Valley College open spots
 
