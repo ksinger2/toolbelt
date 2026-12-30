@@ -1,18 +1,14 @@
-# Daily pull, 2026-12-29
+# Daily pull, 2026-12-30
 
-158 listings before, 160 now, 130 showing.
+160 listings before, 159 now, 128 showing.
 
-## New: 2
-- Home Electrical Repair II: Breaker Panels, Conduit, & 240v Circuits (Maker Nexus)
-- Planning for Cabinetry Projects (Maker Nexus)
-
-## Changed: 6
-- Introduction to Lathe (Equipment Training)
-- Woodshop II: Saws & Sanders (Equipment Training)
+## Changed: 3
+- MIG Welding Mild Steel (Equipment Training)
 - Woodshop I: Tools for Wood Preparation (Equipment Training)
-- Small Appliance Repair
-- Tools for Metal Cutting & Drilling (Equipment Training)
-- Sheet Metal Basics (Equipment Training)
+- Woodshop II: Saws & Sanders (Equipment Training)
+
+## Ended: 1
+- Intro to Blacksmithing
 
 ## Full, not shown: 30
 - Basic Electricity (E/ET 203) (Laney College)
@@ -24,7 +20,6 @@
 - Air Conditioning Principles (AIRC 121) (San Jose City College)
 - Concrete Construction (CNSTR 105) (San Jose City College)
 - Interior/Exterior Finish (CNSTR 104) (San Jose City College)
-- Intro to Blacksmithing (Visual Philosophy)
 - Metal Shop: An Introduction to MIG Welding and Metal Arts (Chimera Arts)
 - Woodshop: Turning Wooden Bowls (Chimera Arts)
 - End-grain Cutting Boards (Rockler Woodworking and Hardware)
@@ -40,26 +35,20 @@
 - Residential House Wiring (E/ET 217) (Laney College)
 - Wire Feed (MIG) Welding I (WELD 204A) (Laney College)
 - Irrigation with Lab (LANHT 17) (Merritt College)
-- Introduction to Lathe (Equipment Training) (Maker Nexus)
 - Bridgeport Mill (Equipment Training) (Maker Nexus)
-- Basic Wood Box Building (Maker Nexus)
+- Introduction to Lathe (Equipment Training) (Maker Nexus)
 - Clausing Metal Lathe (Equipment Training) (Maker Nexus)
+- Basic Wood Box Building (Maker Nexus)
 - Router Fundamentals (Equipment Training) (Maker Nexus)
+- Soldering for Electronics (Equipment Training) (Maker Nexus)
 
 ## Couldn't confirm: 1
 - Ship engineering and deck crew
 
-## Site blocked the check (kept as is): 8
+## Site blocked the check (kept as is): 5
 - Welding Class
 - Aircraft restoration crew
 - Ship restoration crew
 - Open Shop bike volunteer
-- Construction Pre-Apprenticeship Skills (CONST 012N)
-- Introduction to Tree Care and Urban Forestry (HORT 179)
-- Nursery and Greenhouse Practices (HORT 168)
 - Introduction to City Apprenticeships (info session)
-
-## Calendars that didn't answer: 2
-- Los Medanos College open spots
-- Diablo Valley College open spots
 
