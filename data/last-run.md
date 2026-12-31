@@ -1,16 +1,15 @@
-# Daily pull, 2026-12-30
+# Daily pull, 2026-12-31
 
-160 listings before, 159 now, 128 showing.
+159 listings before, 160 now, 128 showing.
 
-## Changed: 3
-- MIG Welding Mild Steel (Equipment Training)
+## New: 1
+- TIG Welding I - Mild Steel (Equipment Training) (Maker Nexus)
+
+## Changed: 2
 - Woodshop I: Tools for Wood Preparation (Equipment Training)
-- Woodshop II: Saws & Sanders (Equipment Training)
+- Tools for Metal Cutting & Drilling (Equipment Training)
 
-## Ended: 1
-- Intro to Blacksmithing
-
-## Full, not shown: 30
+## Full, not shown: 31
 - Basic Electricity (E/ET 203) (Laney College)
 - Residential Plumbing for Carpenters (CARP 232) (Laney College)
 - Introduction to Welding (WELD 205) (Laney College)
@@ -35,20 +34,22 @@
 - Residential House Wiring (E/ET 217) (Laney College)
 - Wire Feed (MIG) Welding I (WELD 204A) (Laney College)
 - Irrigation with Lab (LANHT 17) (Merritt College)
-- Bridgeport Mill (Equipment Training) (Maker Nexus)
 - Introduction to Lathe (Equipment Training) (Maker Nexus)
+- Bridgeport Mill (Equipment Training) (Maker Nexus)
 - Clausing Metal Lathe (Equipment Training) (Maker Nexus)
 - Basic Wood Box Building (Maker Nexus)
 - Router Fundamentals (Equipment Training) (Maker Nexus)
 - Soldering for Electronics (Equipment Training) (Maker Nexus)
+- TIG Welding I - Mild Steel (Equipment Training) (Maker Nexus)
 
 ## Couldn't confirm: 1
 - Ship engineering and deck crew
 
-## Site blocked the check (kept as is): 5
+## Site blocked the check (kept as is): 6
 - Welding Class
 - Aircraft restoration crew
 - Ship restoration crew
+- Ship maintenance volunteer
 - Open Shop bike volunteer
 - Introduction to City Apprenticeships (info session)
 
